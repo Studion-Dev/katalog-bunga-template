@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft } from "@lucide/astro";
+import { ArrowLeft, ShoppingCart } from "@lucide/astro";
 import Layout from "../../layouts/Layout.astro";
 import Receipt from "../../components/Receipt.astro";
 import SocialLinks from "../../components/SocialLinks.astro";
@@ -46,12 +46,29 @@ const otherProducts = products
         <ArrowLeft size={15} aria-hidden="true" />
         Kembali
       </a>
-      <a
-        href="/"
-        class="font-display text-lg leading-none text-daun-tua transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
-      >
-        {config.namaToko}
-      </a>
+      <div class="flex items-center gap-2">
+        <a
+          href="/"
+          class="font-display text-lg leading-none text-daun-tua transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        >
+          {config.namaToko}
+        </a>
+        <button
+          type="button"
+          data-open-cart
+          aria-label="Buka keranjang"
+          class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-daun/15 bg-white text-daun transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        >
+          <ShoppingCart size={16} aria-hidden="true" />
+          <span
+            data-cart-count
+            hidden
+            class="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-daun px-1 font-mono text-[8px] font-bold text-krem ring-2 ring-krem"
+          >
+            0
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 

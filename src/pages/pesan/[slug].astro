@@ -207,14 +207,18 @@ const orderCode = createOrderCode();
             class="mb-1 block text-xs font-bold text-daun-tua"
           >
             <span data-date-label>Tanggal kirim</span>
-            <span class="font-normal text-daun/50">(opsional)</span>
           </label>
           <input
             id="tanggal"
             name="tanggal"
             type="date"
+            required
             class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
           />
+          <p
+            data-error-for="tanggal"
+            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+          ></p>
         </div>
 
         <div>
@@ -250,7 +254,7 @@ const orderCode = createOrderCode();
     aria-labelledby="preview-title"
     class="order-dialog"
   >
-    <div class="order-dialog-panel">
+    <div class="order-dialog-panel no-scrollbar">
       <div class="flex items-start justify-between gap-3 px-5 pt-5">
         <div>
           <p
@@ -446,6 +450,16 @@ const orderCode = createOrderCode();
       } else {
         setError("alamat", "");
       }
+
+      apply(
+        "tanggal",
+        dateInput?.value
+          ? ""
+          : getMethod() === "delivery"
+            ? "Tanggal kirim wajib diisi."
+            : "Tanggal ambil wajib diisi.",
+        dateInput,
+      );
 
       if (firstInvalid) {
         firstInvalid.focus();

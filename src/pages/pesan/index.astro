@@ -1,0 +1,600 @@
+---
+import { ArrowLeft, ShoppingBag, ShoppingCart, X } from "@lucide/astro";
+import Layout from "../../layouts/Layout.astro";
+import CartReceiptPreview from "../../components/CartReceiptPreview.astro";
+import SocialLinks from "../../components/SocialLinks.astro";
+import WhatsAppIcon from "../../components/icons/WhatsAppIcon.astro";
+import { config } from "../../data/config";
+import { createOrderCode } from "../../lib/wa";
+
+const orderCode = createOrderCode();
+---
+
+<Layout
+  title="Pesan dari keranjang"
+  description={`Checkout pesanan dari keranjang di ${config.namaToko}.`}
+  type="website"
+>
+  <div
+    class="fixed inset-x-0 top-0 z-30 border-b border-daun/10 bg-krem/90 pt-[env(safe-area-inset-top)] backdrop-blur"
+  >
+    <div
+      class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6"
+    >
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-daun/80 transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        <ArrowLeft size={15} aria-hidden="true" />
+        Kembali
+      </a>
+      <div class="flex items-center gap-2">
+        <a
+          href="/"
+          class="font-display text-lg leading-none text-daun-tua transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        >
+          {config.namaToko}
+        </a>
+        <button
+          type="button"
+          data-open-cart
+          aria-label="Buka keranjang"
+          class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-daun/15 bg-white text-daun transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        >
+          <ShoppingCart size={16} aria-hidden="true" />
+          <span
+            data-cart-count
+            hidden
+            class="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-daun px-1 font-mono text-[8px] font-bold text-krem ring-2 ring-krem"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main
+    class="mx-auto max-w-5xl px-4 pt-[calc(5rem+env(safe-area-inset-top))] pb-10 sm:px-6 sm:pt-[calc(6rem+env(safe-area-inset-top))]"
+  >
+    <div class="mx-auto mb-5 max-w-2xl">
+      <p
+        class="text-[10px] font-semibold tracking-[0.2em] text-daun/60 uppercase"
+      >
+        Checkout
+      </p>
+      <h1
+        class="mt-1 font-display text-3xl leading-tight text-daun-tua sm:text-4xl"
+      >
+        Pesan dari keranjang
+      </h1>
+      <p class="mt-1 text-sm text-daun/80">
+        Periksa item, isi data penerima, lalu buat pesanan.
+      </p>
+    </div>
+
+    <div
+      data-checkout-empty
+      hidden
+      class="mx-auto max-w-2xl rounded-3xl border border-krem-tua bg-white p-6 text-center shadow-xl shadow-daun/5"
+    >
+      <span
+        class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-daun/10 text-daun"
+      >
+        <ShoppingCart size={22} aria-hidden="true" />
+      </span>
+      <p class="mt-3 font-bold text-daun-tua">Keranjang masih kosong</p>
+      <p class="mt-1 text-xs leading-relaxed text-daun/70">
+        Tambahkan bunga dari halaman detail produk terlebih dahulu.
+      </p>
+      <a
+        href="/"
+        class="mt-4 inline-flex items-center justify-center rounded-full border-2 border-daun px-4 py-2 text-xs font-bold text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        Lihat katalog
+      </a>
+    </div>
+
+    <form
+      data-cart-order-form
+      novalidate
+      hidden
+      class="mx-auto max-w-2xl rounded-3xl border border-krem-tua bg-white p-5 shadow-xl shadow-daun/5 sm:p-6"
+    >
+      <div class="rounded-2xl border border-krem-tua bg-krem/50 p-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-bold text-daun-tua">Item pesanan</p>
+          <button
+            type="button"
+            data-open-cart
+            class="text-[11px] font-semibold text-daun underline underline-offset-2 transition-colors hover:text-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          >
+            Ubah
+          </button>
+        </div>
+        <ul data-checkout-items class="mt-3 space-y-2"></ul>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label for="cart-nama" class="mb-1 block text-xs font-bold text-daun-tua">
+            Nama penerima
+          </label>
+          <input
+            id="cart-nama"
+            name="nama"
+            type="text"
+            autocomplete="name"
+            required
+            placeholder="Contoh: Sarah"
+            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/40 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+          />
+          <p
+            data-error-for="nama"
+            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+          ></p>
+        </div>
+
+        <div>
+          <label
+            for="cart-telepon"
+            class="mb-1 block text-xs font-bold text-daun-tua"
+          >
+            No. HP
+          </label>
+          <input
+            id="cart-telepon"
+            name="telepon"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+            placeholder="08xxxxxxxxxx"
+            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/40 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+          />
+          <p
+            data-error-for="telepon"
+            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+          ></p>
+        </div>
+
+        <fieldset>
+          <legend class="mb-1 block text-xs font-bold text-daun-tua">
+            Metode
+          </legend>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="metode"
+                value="pickup"
+                class="peer sr-only"
+                checked
+              />
+              <span
+                class="flex items-center justify-center gap-1.5 rounded-xl border-2 border-krem-tua bg-white px-3 py-2.5 text-xs font-bold text-daun/80 transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+              >
+                Ambil di toko
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="metode"
+                value="delivery"
+                class="peer sr-only"
+              />
+              <span
+                class="flex items-center justify-center gap-1.5 rounded-xl border-2 border-krem-tua bg-white px-3 py-2.5 text-xs font-bold text-daun/80 transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+              >
+                Dikirim kurir
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p
+          data-ongkir-field
+          hidden
+          class="rounded-xl bg-krem px-3 py-2.5 font-mono text-[11px] leading-relaxed text-daun/80"
+        >
+          Ongkir: {config.ongkirNote}.
+        </p>
+
+        <div data-address-field hidden>
+          <label
+            for="cart-alamat"
+            class="mb-1 block text-xs font-bold text-daun-tua"
+          >
+            Alamat pengiriman
+          </label>
+          <textarea
+            id="cart-alamat"
+            name="alamat"
+            rows="3"
+            placeholder="Nama jalan, nomor rumah, kelurahan, kota, kode pos"
+            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/40 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+          ></textarea>
+          <p
+            data-error-for="alamat"
+            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+          ></p>
+        </div>
+
+        <div>
+          <label
+            for="cart-tanggal"
+            class="mb-1 block text-xs font-bold text-daun-tua"
+          >
+            <span data-date-label>Tanggal kirim</span>
+          </label>
+          <input
+            id="cart-tanggal"
+            name="tanggal"
+            type="date"
+            required
+            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+          />
+          <p
+            data-error-for="tanggal"
+            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+          ></p>
+        </div>
+
+        <div>
+          <label
+            for="cart-catatan"
+            class="mb-1 block text-xs font-bold text-daun-tua"
+          >
+            Catatan kartu
+            <span class="font-normal text-daun/50">(opsional)</span>
+          </label>
+          <textarea
+            id="cart-catatan"
+            name="catatan"
+            rows="3"
+            placeholder="Contoh: Selamat ulang tahun, Sarah"
+            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/40 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        <ShoppingBag size={16} aria-hidden="true" />
+        Buat pesanan
+      </button>
+    </form>
+  </main>
+
+  <dialog
+    data-cart-order-dialog
+    aria-labelledby="cart-preview-title"
+    class="order-dialog"
+  >
+    <div class="order-dialog-panel no-scrollbar">
+      <div class="flex items-start justify-between gap-3 px-5 pt-5">
+        <div>
+          <p
+            class="text-[10px] font-semibold tracking-[0.18em] text-daun/60 uppercase"
+          >
+            Preview pesanan
+          </p>
+          <h2
+            id="cart-preview-title"
+            class="mt-0.5 font-display text-2xl leading-tight text-daun-tua"
+          >
+            Periksa dulu
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-cart-order-close
+          aria-label="Tutup"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-daun/5 text-daun transition-colors hover:bg-daun/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="px-5 pt-4 pb-5">
+        <CartReceiptPreview orderCode={orderCode} />
+
+        <div class="mt-3 space-y-2">
+          <button
+            type="button"
+            data-cart-order-send
+            class="flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          >
+            <WhatsAppIcon size={16} />
+            Kirim ke WhatsApp
+          </button>
+          <button
+            type="button"
+            data-cart-order-close
+            class="flex w-full items-center justify-center rounded-full border-2 border-krem-tua px-4 py-2.5 text-sm font-bold text-daun/80 transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          >
+            Kembali edit
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="border-t border-daun/10 py-8">
+    <div
+      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/80 sm:flex-row sm:gap-4"
+    >
+      <span>Katalog {config.namaToko}</span>
+      <SocialLinks />
+    </div>
+  </footer>
+</Layout>
+
+<script>
+  import {
+    CART_EVENT,
+    CART_STORAGE_KEY,
+    clearCart,
+    getCartLines,
+    getSubtotal,
+  } from "../../lib/cart";
+  import { formatRupiah } from "../../lib/format";
+  import {
+    buildCartOrderMessage,
+    buildWhatsAppLink,
+    createOrderCode,
+    formatOrderDate,
+  } from "../../lib/wa";
+
+  const form = document.querySelector("[data-cart-order-form]");
+  const emptyState = document.querySelector("[data-checkout-empty]");
+  const itemsList = document.querySelector("[data-checkout-items]");
+  const dialog = document.querySelector("[data-cart-order-dialog]");
+  const receiptItems = dialog?.querySelector("[data-cart-receipt-items]");
+  const subtotalElement = dialog?.querySelector("[data-cart-receipt-subtotal]");
+  const sendButton = dialog?.querySelector("[data-cart-order-send]");
+  const closeButtons = dialog?.querySelectorAll("[data-cart-order-close]");
+  const state = { lines: getCartLines(), code: createOrderCode() };
+
+  const nameInput = form?.querySelector('[name="nama"]');
+  const phoneInput = form?.querySelector('[name="telepon"]');
+  const addressInput = form?.querySelector('[name="alamat"]');
+  const dateInput = form?.querySelector('[name="tanggal"]');
+  const noteInput = form?.querySelector('[name="catatan"]');
+  const addressField = form?.querySelector("[data-address-field]");
+  const shippingField = form?.querySelector("[data-ongkir-field]");
+  const addressRow = dialog?.querySelector('[data-preview-row="address"]');
+  const shippingRow = dialog?.querySelector('[data-preview-row="shipping"]');
+  const shippingNote = dialog?.querySelector("[data-cart-shipping-note]");
+  const dateLabel = dialog?.querySelector('[data-preview-label="date"]');
+  const dateFieldLabel = form?.querySelector("[data-date-label]");
+
+  function renderCartView() {
+    state.lines = getCartLines();
+
+    if (!form || !emptyState || !itemsList) return;
+
+    if (state.lines.length === 0) {
+      form.hidden = true;
+      emptyState.hidden = false;
+      itemsList.innerHTML = "";
+      return;
+    }
+
+    form.hidden = false;
+    emptyState.hidden = true;
+    itemsList.innerHTML = state.lines
+      .map(
+        (line) => `
+          <li class="flex items-center gap-3 rounded-xl bg-white p-2.5">
+            <img src="${line.product.foto}" alt="" width="80" height="60" class="h-10 w-12 shrink-0 rounded-lg object-cover" />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-xs font-bold text-daun-tua">${line.product.nama}</p>
+              <p class="mt-0.5 font-mono text-[10px] text-daun/70">${line.quantity} pcs · ${formatRupiah(line.product.harga)}</p>
+            </div>
+          </li>
+        `,
+      )
+      .join("");
+  }
+
+  function setPreview(name, value) {
+    const element = dialog?.querySelector(`[data-preview="${name}"]`);
+    if (element) element.textContent = value;
+  }
+
+  function getMethod() {
+    const selected = form?.querySelector('input[name="metode"]:checked');
+    return selected?.value === "delivery" ? "delivery" : "pickup";
+  }
+
+  function setError(name, message) {
+    const error = form?.querySelector(`[data-error-for="${name}"]`);
+    const field = form?.querySelector(`[name="${name}"]`);
+    if (error) {
+      error.textContent = message;
+      error.classList.toggle("hidden", !message);
+    }
+    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
+  }
+
+  function syncConditional() {
+    const isDelivery = getMethod() === "delivery";
+
+    if (addressField) addressField.hidden = !isDelivery;
+    if (shippingField) shippingField.hidden = !isDelivery;
+    if (addressInput) addressInput.required = isDelivery;
+    if (addressRow) addressRow.hidden = !isDelivery;
+    if (shippingRow) shippingRow.hidden = !isDelivery;
+    if (shippingNote) shippingNote.hidden = !isDelivery;
+    if (dateLabel) {
+      dateLabel.textContent = isDelivery ? "Tanggal kirim" : "Tanggal ambil";
+    }
+    if (dateFieldLabel) {
+      dateFieldLabel.textContent = isDelivery ? "Tanggal kirim" : "Tanggal ambil";
+    }
+
+    if (!isDelivery) setError("alamat", "");
+  }
+
+  function renderReceipt() {
+    const isDelivery = getMethod() === "delivery";
+
+    if (receiptItems) {
+      receiptItems.innerHTML = state.lines
+        .map(
+          (line) => `
+            <li class="flex justify-between gap-3">
+              <span class="min-w-0">
+                <span class="block text-xs font-bold text-daun-tua">${line.product.nama} x${line.quantity}</span>
+                <span class="block text-[10px] text-daun/50">${formatRupiah(line.product.harga)} / pcs</span>
+              </span>
+            </li>
+          `,
+        )
+        .join("");
+    }
+
+    if (subtotalElement) {
+      subtotalElement.textContent = formatRupiah(getSubtotal(state.lines));
+    }
+
+    setPreview("code", state.code);
+    setPreview("name", nameInput?.value.trim() || "-");
+    setPreview("phone", phoneInput?.value.trim() || "-");
+    setPreview("method", isDelivery ? "Dikirim kurir" : "Ambil di toko");
+    setPreview("address", addressInput?.value.trim() || "-");
+    setPreview("date", formatOrderDate(dateInput?.value || ""));
+    setPreview("note", noteInput?.value.trim() || "-");
+  }
+
+  function getOrderData() {
+    return {
+      items: state.lines,
+      name: nameInput?.value.trim() || "",
+      phone: phoneInput?.value.trim() || "",
+      method: getMethod(),
+      address: addressInput?.value.trim() || "",
+      date: dateInput?.value || "",
+      note: noteInput?.value.trim() || "",
+      code: state.code,
+    };
+  }
+
+  function validate() {
+    let firstInvalid = null;
+
+    const apply = (name, message, field) => {
+      setError(name, message);
+      if (message && field && !firstInvalid) firstInvalid = field;
+    };
+
+    apply(
+      "nama",
+      nameInput?.value.trim() ? "" : "Nama penerima wajib diisi.",
+      nameInput,
+    );
+
+    const digits = (phoneInput?.value || "").replace(/\D/g, "");
+    apply(
+      "telepon",
+      digits.length >= 9 ? "" : "No. HP minimal 9 digit angka.",
+      phoneInput,
+    );
+
+    if (getMethod() === "delivery") {
+      apply(
+        "alamat",
+        addressInput?.value.trim() ? "" : "Alamat wajib diisi untuk pengiriman.",
+        addressInput,
+      );
+    } else {
+      setError("alamat", "");
+    }
+
+    apply(
+      "tanggal",
+      dateInput?.value
+        ? ""
+        : getMethod() === "delivery"
+          ? "Tanggal kirim wajib diisi."
+          : "Tanggal ambil wajib diisi.",
+      dateInput,
+    );
+
+    if (state.lines.length === 0) return false;
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+
+    return true;
+  }
+
+  form?.addEventListener("input", (event) => {
+    const name = event.target?.name;
+    if (name) setError(name, "");
+    renderReceipt();
+  });
+
+  form?.addEventListener("change", () => {
+    syncConditional();
+    renderReceipt();
+  });
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.lines = getCartLines();
+    if (!validate()) return;
+
+    renderReceipt();
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      document.body.classList.add("overflow-hidden");
+    }
+  });
+
+  sendButton?.addEventListener("click", () => {
+    state.lines = getCartLines();
+    if (!validate()) return;
+
+    const message = buildCartOrderMessage(getOrderData());
+    window.open(buildWhatsAppLink(message), "_blank", "noopener");
+    dialog?.close();
+    clearCart();
+  });
+
+  closeButtons?.forEach((button) => {
+    button.addEventListener("click", () => dialog?.close());
+  });
+
+  dialog?.addEventListener("close", () => {
+    document.body.classList.remove("overflow-hidden");
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  window.addEventListener(CART_EVENT, renderCartView);
+  window.addEventListener("storage", (event) => {
+    if (event.key === CART_STORAGE_KEY) renderCartView();
+  });
+
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000,
+  )
+    .toISOString()
+    .slice(0, 10);
+  if (dateInput) dateInput.min = localToday;
+
+  state.code = createOrderCode();
+  renderCartView();
+  syncConditional();
+  renderReceipt();
+</script>

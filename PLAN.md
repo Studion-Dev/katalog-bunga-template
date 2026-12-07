@@ -44,6 +44,15 @@ Kerjakan per fase. Setelah selesai satu fase, berhenti dan tunggu review sebelum
 - [x] `pnpm build` lolos
 - [x] Tulis ringkasan hasil dan daftar hal yang perlu dicek manual oleh developer
 
+## Fase 7: Keranjang belanja
+- [x] `cart.ts` + localStorage khusus cart
+- [x] Cart button, badge, dan cart sheet (qty + hapus)
+- [x] Tambah 1 pcs dari detail; cart icon di top bar
+- [x] Checkout `/pesan` multi-item
+- [x] Preview struk multi-item + subtotal
+- [x] Pesan WA multi-item dengan link per produk
+- [x] Update scope & aturan AGENTS
+
 ## Catatan untuk nanti (jangan dikerjakan sekarang)
 - Upload foto produk dengan optimasi gambar
 - Halaman "Tentang kami"

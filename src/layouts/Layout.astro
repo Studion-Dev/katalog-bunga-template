@@ -1,5 +1,6 @@
 ---
 import { config } from "../data/config";
+import CartSheet from "../components/CartSheet.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -52,5 +53,6 @@ const imageUrl = image ? new URL(image, config.siteUrl).href : undefined;
   </head>
   <body>
     <slot />
+    <CartSheet />
   </body>
 </html>

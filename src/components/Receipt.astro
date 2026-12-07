@@ -1,5 +1,5 @@
 ---
-import { Clock, ShoppingBag } from "@lucide/astro";
+import { Clock, ShoppingBag, ShoppingCart } from "@lucide/astro";
 import { config } from "../data/config";
 import { formatRupiah } from "../lib/format";
 import type { Product } from "../data/products";
@@ -69,7 +69,23 @@ const status = {
 
   <p class="text-sm leading-relaxed text-daun/80">{product.deskripsi}</p>
 
-  <div class="mt-5 grid grid-cols-2 gap-2">
+  <div class="mt-5">
+    <button
+      type="button"
+      data-add-to-cart={product.slug}
+      class="flex w-full items-center justify-center gap-2 rounded-full border-2 border-daun bg-white px-4 py-2.5 text-xs font-bold text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun sm:text-sm"
+    >
+      <ShoppingCart size={15} aria-hidden="true" />
+      Tambah ke keranjang
+    </button>
+    <p
+      data-cart-feedback
+      role="status"
+      class="mt-2 hidden text-center text-[11px] font-semibold text-daun"
+    ></p>
+  </div>
+
+  <div class="mt-2 grid grid-cols-2 gap-2">
     <a
       href={pesanHref}
       class="flex items-center justify-center gap-1.5 rounded-full bg-daun px-3 py-2.5 text-xs font-bold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun sm:text-sm"

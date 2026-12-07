@@ -15,6 +15,26 @@ export interface OrderData {
   code: string;
 }
 
+export interface CartOrderData {
+  items: { product: Product; quantity: number }[];
+  name: string;
+  phone: string;
+  method: OrderMethod;
+  address: string;
+  date: string;
+  note: string;
+  code: string;
+}
+
+export function getCartSubtotal(
+  items: { product: Product; quantity: number }[],
+): number {
+  return items.reduce(
+    (total, item) => total + item.product.harga * item.quantity,
+    0,
+  );
+}
+
 export function createOrderCode(): string {
   const number = Math.floor(1000 + Math.random() * 9000);
   return `#${config.prefixKodePesanan}-${number}`;
@@ -47,6 +67,43 @@ export function buildOrderMessage(data: OrderData): string {
     `Link: ${productUrl}`,
     `Harga: ${formatRupiah(data.product.harga)}`,
   ];
+
+  if (data.method === "delivery") {
+    lines.push(`Ongkir: ${config.ongkirNote}`);
+  }
+
+  lines.push(`Penerima: ${data.name} (${data.phone})`, `Metode: ${methodLabel}`);
+
+  if (data.method === "delivery") {
+    lines.push(`Alamat: ${data.address}`);
+  }
+
+  lines.push(
+    `Tanggal ${data.method === "delivery" ? "kirim" : "ambil"}: ${formatOrderDate(data.date)}`,
+    `Catatan kartu: ${data.note || "-"}`,
+  );
+
+  return lines.join("\n");
+}
+
+export function buildCartOrderMessage(data: CartOrderData): string {
+  const methodLabel =
+    data.method === "delivery" ? "Dikirim kurir" : "Ambil di toko";
+  const lines = [`Pesanan ${data.code} — ${config.namaToko}`, "Produk:"];
+
+  for (const item of data.items) {
+    const productUrl = new URL(
+      `/produk/${item.product.slug}`,
+      config.siteUrl,
+    ).href;
+    lines.push(
+      `- ${item.product.nama} x${item.quantity}`,
+      `  Link: ${productUrl}`,
+      `  Harga: ${formatRupiah(item.product.harga)}`,
+    );
+  }
+
+  lines.push(`Subtotal: ${formatRupiah(getCartSubtotal(data.items))}`);
 
   if (data.method === "delivery") {
     lines.push(`Ongkir: ${config.ongkirNote}`);

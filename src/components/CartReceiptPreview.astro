@@ -1,0 +1,118 @@
+---
+import { config } from "../data/config";
+
+interface Props {
+  orderCode: string;
+}
+
+const { orderCode } = Astro.props;
+---
+
+<article
+  class="rounded-3xl border border-krem-tua bg-white p-5 shadow-xl shadow-daun/5 sm:p-6"
+>
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="font-display text-xl leading-none text-daun-tua">
+        {config.namaToko}
+      </p>
+      <p
+        class="mt-1 font-mono text-[9px] tracking-[0.18em] text-daun/60 uppercase"
+      >
+        Struk pesanan
+      </p>
+    </div>
+    <span
+      class="font-mono text-[10px] tracking-[0.12em] text-daun/60"
+      data-preview="code"
+    >
+      {orderCode}
+    </span>
+  </div>
+
+  <div class="my-4 border-t border-dashed border-daun/20"></div>
+
+  <ul data-cart-receipt-items class="space-y-2.5"></ul>
+
+  <div class="my-3 border-t border-dashed border-daun/20"></div>
+
+  <div class="flex items-center justify-between gap-3">
+    <span class="font-mono text-xs font-bold text-daun-tua">Subtotal</span>
+    <span
+      class="font-mono text-sm font-bold text-daun-tua"
+      data-cart-receipt-subtotal
+    >
+      Rp 0
+    </span>
+  </div>
+  <p
+    data-cart-shipping-note
+    hidden
+    class="mt-1 text-right text-[9px] leading-relaxed text-daun/50"
+  >
+    Belum termasuk ongkir, dikonfirmasi owner.
+  </p>
+
+  <div class="my-4 border-t border-dashed border-daun/20"></div>
+
+  <dl class="space-y-2.5 font-mono text-xs">
+    <div class="flex justify-between gap-3">
+      <dt class="shrink-0 text-daun/60">Penerima</dt>
+      <dd class="break-words text-right text-daun-tua" data-preview="name">-</dd>
+    </div>
+    <div class="flex justify-between gap-3">
+      <dt class="shrink-0 text-daun/60">No. HP</dt>
+      <dd class="break-words text-right text-daun-tua" data-preview="phone">-</dd>
+    </div>
+    <div class="flex justify-between gap-3">
+      <dt class="shrink-0 text-daun/60">Metode</dt>
+      <dd class="text-right text-daun-tua" data-preview="method">
+        Ambil di toko
+      </dd>
+    </div>
+    <div class="flex justify-between gap-3" data-preview-row="address" hidden>
+      <dt class="shrink-0 text-daun/60">Alamat</dt>
+      <dd class="max-w-[62%] break-words text-right text-daun-tua" data-preview="address">
+        -
+      </dd>
+    </div>
+    <div class="flex justify-between gap-3">
+      <dt class="shrink-0 text-daun/60" data-preview-label="date">
+        Tanggal ambil
+      </dt>
+      <dd class="text-right text-daun-tua" data-preview="date">-</dd>
+    </div>
+    <div class="flex justify-between gap-3">
+      <dt class="shrink-0 text-daun/60">Catatan</dt>
+      <dd class="max-w-[62%] break-words text-right text-daun-tua" data-preview="note">
+        -
+      </dd>
+    </div>
+    <div class="flex justify-between gap-3" data-preview-row="shipping" hidden>
+      <dt class="shrink-0 text-daun/60">Ongkir</dt>
+      <dd class="max-w-[62%] break-words text-right text-daun-tua">
+        {config.ongkirNote}
+      </dd>
+    </div>
+  </dl>
+
+  <div class="my-4 border-t border-dashed border-daun/20"></div>
+
+  <div class="flex items-center justify-between gap-2">
+    <p class="font-mono text-[9px] tracking-[0.14em] text-daun/50 uppercase">
+      Preview pesan
+    </p>
+    <span class="flex items-end gap-0.5" aria-hidden="true">
+      {
+        [...Array(9)].map((_, index) => (
+          <span
+            class:list={[
+              "block w-1 bg-daun/40",
+              index % 3 === 0 ? "h-4" : "h-2.5",
+            ]}
+          />
+        ))
+      }
+    </span>
+  </div>
+</article>

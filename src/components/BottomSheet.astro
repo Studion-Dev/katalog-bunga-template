@@ -4,6 +4,7 @@ import {
   Flower2,
   MessageCircle,
   ShoppingBag,
+  ShoppingCart,
   Sparkles,
   Truck,
   X,
@@ -64,6 +65,21 @@ const chatOptions = [
         <ShoppingBag size={17} aria-hidden="true" />
         Pesan
       </a>
+      <button
+        type="button"
+        data-open-cart
+        aria-label="Buka keranjang"
+        class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-daun bg-white text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        <ShoppingCart size={19} aria-hidden="true" />
+        <span
+          data-cart-count
+          hidden
+          class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-daun px-1 font-mono text-[9px] font-bold text-krem ring-2 ring-krem"
+        >
+          0
+        </span>
+      </button>
       <a
         href={genericWaLink}
         target="_blank"
