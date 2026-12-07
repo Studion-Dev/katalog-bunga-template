@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="judul deskripsi">
+  <title id="judul">Buket Mix Pastel</title>
+  <desc id="deskripsi">Ilustrasi placeholder buket bunga campuran bernuansa pastel.</desc>
+  <rect width="800" height="600" fill="#fbf6ec" />
+  <rect x="24" y="24" width="752" height="552" rx="18" fill="none" stroke="#e3d6c0" stroke-width="2" stroke-dasharray="10 10" />
+
+  <defs>
+    <g id="kelopak">
+      <circle cx="0" cy="-28" r="20" />
+      <circle cx="24" cy="-14" r="20" />
+      <circle cx="24" cy="14" r="20" />
+      <circle cx="0" cy="28" r="20" />
+      <circle cx="-24" cy="14" r="20" />
+      <circle cx="-24" cy="-14" r="20" />
+    </g>
+  </defs>
+
+  <g stroke="#4a7c5d" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M400 470V292" />
+    <path d="M400 442C366 402 340 362 324 318" />
+    <path d="M400 442C434 402 460 362 476 318" />
+    <path d="M400 462C384 428 364 406 344 390" />
+    <path d="M400 462C416 428 436 406 456 390" />
+  </g>
+
+  <g fill="#6b9678">
+    <ellipse cx="352" cy="384" rx="32" ry="13" transform="rotate(-35 352 384)" />
+    <ellipse cx="448" cy="384" rx="32" ry="13" transform="rotate(35 448 384)" />
+    <ellipse cx="372" cy="436" rx="28" ry="12" transform="rotate(-55 372 436)" />
+    <ellipse cx="428" cy="436" rx="28" ry="12" transform="rotate(55 428 436)" />
+  </g>
+
+  <path d="M285 320H515L440 540H360Z" fill="#f7efe4" stroke="#d9c9ad" stroke-width="3" />
+  <path d="M400 322V540" stroke="#e6d9c3" stroke-width="2" stroke-dasharray="7 8" />
+  <path d="M360 438C382 420 418 420 440 438" fill="none" stroke="#8fae95" stroke-width="6" stroke-linecap="round" />
+  <circle cx="400" cy="442" r="11" fill="#8fae95" />
+
+  <g transform="translate(312 300) scale(0.8)">
+    <use href="#kelopak" fill="#e8a0ac" />
+    <circle r="13" fill="#d9b45c" />
+  </g>
+  <g transform="translate(488 300) scale(0.82)">
+    <use href="#kelopak" fill="#f2c4cf" />
+    <circle r="13" fill="#d9b45c" />
+  </g>
+  <g transform="translate(348 330) scale(0.72)">
+    <use href="#kelopak" fill="#bcd5c2" />
+    <circle r="13" fill="#d9b45c" />
+  </g>
+  <g transform="translate(452 330) scale(0.72)">
+    <use href="#kelopak" fill="#f7e3b0" />
+    <circle r="13" fill="#c89b4a" />
+  </g>
+  <g transform="translate(400 262)">
+    <use href="#kelopak" fill="#f2c4cf" />
+    <circle r="15" fill="#d9b45c" />
+  </g>
+
+  <text x="400" y="572" text-anchor="middle" font-family="monospace" font-size="17" letter-spacing="2" fill="#8a8172">FOTO DUMMY — BUKET MIX PASTEL</text>
+</svg>

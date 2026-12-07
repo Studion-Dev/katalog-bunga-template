@@ -1,0 +1,101 @@
+---
+import { ArrowUpRight, Clock, Map, MapPin } from "@lucide/astro";
+import { config } from "../data/config";
+import SocialLinks from "./SocialLinks.astro";
+import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
+
+const waLink = `https://wa.me/${config.waNumber}`;
+---
+
+<div
+  class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4 sm:mx-auto sm:max-w-xl sm:p-5"
+>
+  <p class="text-[13px] leading-relaxed text-krem/80">{config.deskripsi}</p>
+
+  <dl class="mt-4 space-y-3">
+    <div class="flex gap-3">
+      <span
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-krem/80"
+        aria-hidden="true"
+      >
+        <Clock size={15} />
+      </span>
+      <div class="min-w-0">
+        <dt
+          class="text-[10px] font-semibold uppercase tracking-[0.14em] text-krem/70"
+        >
+          Jam buka
+        </dt>
+        <dd class="font-mono text-xs text-krem/90">{config.jamBuka}</dd>
+      </div>
+    </div>
+
+    <div class="flex gap-3">
+      <span
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-krem/80"
+        aria-hidden="true"
+      >
+        <MapPin size={15} />
+      </span>
+      <div class="min-w-0">
+        <dt
+          class="text-[10px] font-semibold uppercase tracking-[0.14em] text-krem/70"
+        >
+          Alamat
+        </dt>
+        <dd class="font-mono text-xs text-krem/90">{config.alamat}</dd>
+      </div>
+    </div>
+  </dl>
+
+  <div class="mt-4 space-y-2">
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener"
+      class="flex items-center gap-3 rounded-xl bg-krem px-3 py-2.5 text-sm font-bold text-daun-tua transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krem"
+    >
+      <span
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-daun-tua/10"
+      >
+        <WhatsAppIcon size={16} />
+      </span>
+      <span>Chat via WhatsApp</span>
+      <ArrowUpRight
+        size={15}
+        aria-hidden="true"
+        class="ml-auto shrink-0 text-daun-tua/50"
+      />
+    </a>
+
+    {
+      config.gmapsUrl.trim() !== "" && (
+        <a
+          href={config.gmapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group/map flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-semibold text-krem transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krem"
+        >
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
+            <Map size={15} aria-hidden="true" />
+          </span>
+          <span>Lihat di Google Maps</span>
+          <ArrowUpRight
+            size={15}
+            aria-hidden="true"
+            class="ml-auto text-krem/60 transition-colors group-hover/map:text-krem"
+          />
+        </a>
+      )
+    }
+
+    <div class="pt-2">
+      <p
+        class="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-krem/70"
+      >
+        Media sosial
+      </p>
+      <SocialLinks variant="rows" theme="dark" />
+    </div>
+  </div>
+</div>

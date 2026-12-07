@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="judul deskripsi">
+  <title id="judul">Vas Bunga Putih</title>
+  <desc id="deskripsi">Ilustrasi placeholder rangkaian bunga putih dalam vas keramik.</desc>
+  <rect width="800" height="600" fill="#fbf6ec" />
+  <rect x="24" y="24" width="752" height="552" rx="18" fill="none" stroke="#e3d6c0" stroke-width="2" stroke-dasharray="10 10" />
+
+  <defs>
+    <g id="kelopak">
+      <circle cx="0" cy="-28" r="20" />
+      <circle cx="24" cy="-14" r="20" />
+      <circle cx="24" cy="14" r="20" />
+      <circle cx="0" cy="28" r="20" />
+      <circle cx="-24" cy="14" r="20" />
+      <circle cx="-24" cy="-14" r="20" />
+    </g>
+  </defs>
+
+  <ellipse cx="400" cy="512" rx="150" ry="16" fill="#efe6d5" />
+
+  <g stroke="#4a7c5d" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M400 372V240" />
+    <path d="M400 360C360 330 332 296 320 262" />
+    <path d="M400 360C440 330 468 296 480 262" />
+    <path d="M400 372C384 340 366 318 348 304" />
+    <path d="M400 372C416 340 434 318 452 304" />
+  </g>
+
+  <g fill="#4a7c5d">
+    <ellipse cx="352" cy="330" rx="30" ry="12" transform="rotate(-40 352 330)" />
+    <ellipse cx="448" cy="330" rx="30" ry="12" transform="rotate(40 448 330)" />
+    <ellipse cx="378" cy="286" rx="28" ry="11" transform="rotate(-20 378 286)" />
+    <ellipse cx="422" cy="286" rx="28" ry="11" transform="rotate(20 422 286)" />
+  </g>
+
+  <path d="M330 360H470L442 478Q400 506 358 478Z" fill="#eee8dc" stroke="#cfc4ae" stroke-width="3" />
+  <path d="M342 394H458" stroke="#d8cfbc" stroke-width="3" />
+
+  <g transform="translate(320 254) scale(0.78)">
+    <use href="#kelopak" fill="#f7f3e8" />
+    <circle r="13" fill="#d9b45c" />
+  </g>
+  <g transform="translate(480 254) scale(0.8)">
+    <use href="#kelopak" fill="#fbf8ef" />
+    <circle r="13" fill="#d9b45c" />
+  </g>
+  <g transform="translate(348 298) scale(0.7)">
+    <use href="#kelopak" fill="#f2ecdc" />
+    <circle r="13" fill="#c89b4a" />
+  </g>
+  <g transform="translate(452 298) scale(0.7)">
+    <use href="#kelopak" fill="#f7f3e8" />
+    <circle r="13" fill="#c89b4a" />
+  </g>
+  <g transform="translate(400 226)">
+    <use href="#kelopak" fill="#fbf8ef" />
+    <circle r="15" fill="#d9b45c" />
+  </g>
+
+  <text x="400" y="572" text-anchor="middle" font-family="monospace" font-size="17" letter-spacing="2" fill="#8a8172">FOTO DUMMY — VAS BUNGA PUTIH</text>
+</svg>

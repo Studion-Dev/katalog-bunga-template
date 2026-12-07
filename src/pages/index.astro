@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BottomSheet from "../components/BottomSheet.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import StoreHeader from "../components/StoreHeader.astro";
+import { config } from "../data/config";
+import { categories, products } from "../data/products";
+
+const toSlug = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
+
+const filters = [
+  { label: "Semua", value: "semua", count: products.length },
+  ...categories.map((category) => ({
+    label: category,
+    value: toSlug(category),
+    count: products.filter((product) => product.kategori === category).length,
+  })),
+];
+---
+
+<Layout description={`${config.tagline} — ${config.namaToko}`}>
+  <StoreHeader />
+
+  <main
+    id="produk"
+    class="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6 sm:pt-10"
+  >
+    <div class="mb-5 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="font-display text-2xl leading-tight text-daun-tua sm:text-3xl">
+          Produk Kami
+        </h2>
+        <p class="mt-1 text-[13px] text-daun/80">
+          Pilih bunga, lihat detail, lalu pesan lewat WhatsApp.
+        </p>
+      </div>
+      <span class="hidden shrink-0 text-[11px] font-bold text-daun/80 sm:block">
+        {products.length} produk
+      </span>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Filter kategori"
+      class="-mx-4 mb-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+    >
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            data-filter={filter.value}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class="shrink-0 rounded-full border-2 border-krem-tua bg-white px-4 py-2 text-[13px] font-semibold text-daun/80 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun aria-pressed:border-daun aria-pressed:bg-daun aria-pressed:text-white"
+          >
+            {filter.label}{" "}
+            <span class="font-normal">{filter.count}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      {
+        products.map((product) => (
+          <ProductCard
+            product={product}
+            kategoriSlug={toSlug(product.kategori)}
+          />
+        ))
+      }
+    </div>
+
+    <p
+      class="mx-auto mt-6 max-w-xl text-center font-mono text-[11px] leading-relaxed text-daun/90 sm:text-xs"
+    >
+      Harga dapat berubah sesuai ukuran. {config.ongkirNote}.
+    </p>
+  </main>
+
+  <footer class="border-t border-daun/10 py-8">
+    <div
+      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/80 sm:flex-row sm:gap-4"
+    >
+      <span>Katalog {config.namaToko}</span>
+      <SocialLinks />
+    </div>
+  </footer>
+
+  <BottomSheet />
+
+  <script>
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const productCards = document.querySelectorAll("[data-kategori]");
+
+    function applyFilter(value) {
+      filterButtons.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === value),
+        );
+      });
+
+      productCards.forEach((card) => {
+        const visible = value === "semua" || card.dataset.kategori === value;
+        card.style.display = visible ? "" : "none";
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyFilter(button.dataset.filter || "semua");
+      });
+    });
+  </script>
+</Layout>

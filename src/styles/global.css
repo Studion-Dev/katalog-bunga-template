@@ -1,0 +1,117 @@
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+@import "@fontsource/poppins/latin-800.css";
+@import "@fontsource/momo-trust-display/latin-400.css";
+@import "tailwindcss";
+
+@theme {
+  /* Warna */
+  --color-krem: #fbf6ec;
+  --color-krem-tua: #f1e7d6;
+  --color-daun: #2f5d43;
+  --color-daun-tua: #1f3f2d;
+  --color-rose: #d97a8c;
+  --color-rose-tua: #a64f61;
+  --color-rose-muda: #f7dfe4;
+  --color-tinta: #23211e;
+
+  /* Font: display ramah untuk judul, sans untuk UI, monospace untuk struk */
+  --font-sans: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Momo Trust Display", "Poppins", "Segoe UI", system-ui,
+    sans-serif;
+  --font-mono: "Cascadia Mono", "Courier New", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-krem);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}
+
+body:has(.sheet-dialog[open]) {
+  overflow: hidden;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Panel info toko yang memanjang di dalam kartu header */
+.info-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms ease;
+}
+
+.info-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+[aria-expanded="true"] [data-info-chevron] {
+  transform: rotate(180deg);
+}
+
+/* Bottom sheet */
+.sheet-dialog {
+  width: calc(100% - 1.5rem);
+  max-width: 32rem;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto auto calc(0.75rem + env(safe-area-inset-bottom));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+.sheet-dialog::backdrop {
+  background: rgb(31 63 45 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sheet-panel {
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.75rem;
+  background: var(--color-krem);
+  box-shadow: 0 24px 60px -24px rgb(31 63 45 / 0.55);
+  animation: sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .info-panel {
+    transition: none;
+  }
+
+  .sheet-panel {
+    animation: none;
+  }
+}
