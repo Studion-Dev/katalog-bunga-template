@@ -31,11 +31,11 @@ const filters = [
         <h2 class="font-display text-2xl leading-tight text-daun-tua sm:text-3xl">
           Produk Kami
         </h2>
-        <p class="mt-1 text-[13px] text-daun/80">
+        <p class="mt-1 text-[13px] text-daun/90">
           Pilih bunga, lihat detail, lalu pesan lewat WhatsApp.
         </p>
       </div>
-      <span class="hidden shrink-0 text-[11px] font-bold text-daun/80 sm:block">
+      <span class="hidden shrink-0 text-[11px] font-bold text-daun/90 sm:block">
         {products.length} produk
       </span>
     </div>
@@ -51,7 +51,7 @@ const filters = [
             type="button"
             data-filter={filter.value}
             aria-pressed={index === 0 ? "true" : "false"}
-            class="shrink-0 rounded-full border-2 border-krem-tua bg-white px-4 py-2 text-[13px] font-semibold text-daun/80 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun aria-pressed:border-daun aria-pressed:bg-daun aria-pressed:text-white"
+            class="shrink-0 rounded-full border-2 border-krem-tua bg-white px-4 py-2 text-[13px] font-semibold text-daun/90 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun aria-pressed:border-daun aria-pressed:bg-daun aria-pressed:text-white"
           >
             {filter.label}{" "}
             <span class="font-normal">{filter.count}</span>
@@ -74,7 +74,7 @@ const filters = [
 
   <footer class="border-t border-daun/10 py-8">
     <div
-      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/80 sm:flex-row sm:gap-4"
+      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/90 sm:flex-row sm:gap-4"
     >
       <span>Katalog {config.namaToko}</span>
       <SocialLinks />

@@ -9,7 +9,7 @@ import { ShoppingCart, X } from "@lucide/astro";
     <div class="flex items-start justify-between gap-3 px-5 pt-4 sm:pt-5">
       <div>
         <p
-          class="text-[10px] font-semibold tracking-[0.18em] text-daun/60 uppercase"
+          class="text-[10px] font-semibold tracking-[0.18em] text-daun/90 uppercase"
         >
           Keranjang
         </p>
@@ -38,7 +38,7 @@ import { ShoppingCart, X } from "@lucide/astro";
           <ShoppingCart size={22} aria-hidden="true" />
         </span>
         <p class="mt-3 font-bold text-daun-tua">Keranjang masih kosong</p>
-        <p class="mt-1 text-xs leading-relaxed text-daun/70">
+        <p class="mt-1 text-xs leading-relaxed text-daun/90">
           Tambahkan bunga dari halaman detail produk.
         </p>
         <a
@@ -56,7 +56,7 @@ import { ShoppingCart, X } from "@lucide/astro";
           <button
             type="button"
             data-cart-clear
-            class="text-[11px] font-semibold text-daun/60 underline underline-offset-2 transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+            class="text-[11px] font-semibold text-daun/90 underline underline-offset-2 transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
             Kosongkan keranjang
           </button>
@@ -124,9 +124,9 @@ import { ShoppingCart, X } from "@lucide/astro";
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <p class="truncate text-sm font-bold text-daun-tua">${line.product.nama}</p>
-                  <p class="mt-0.5 font-mono text-[11px] text-daun/70">${formatRupiah(line.product.harga)} <span class="text-daun/45">/ pcs</span></p>
+                  <p class="mt-0.5 font-mono text-[11px] text-daun/90">${formatRupiah(line.product.harga)} <span class="text-daun/90">/ pcs</span></p>
                 </div>
-                <button type="button" data-cart-remove aria-label="Hapus ${line.product.nama}" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-daun/40 transition-colors hover:bg-rose-muda/60 hover:text-rose-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun">
+                <button type="button" data-cart-remove aria-label="Hapus ${line.product.nama}" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-daun/90 transition-colors hover:bg-rose-muda/60 hover:text-rose-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun">
                   <span aria-hidden="true">×</span>
                 </button>
               </div>
@@ -134,7 +134,7 @@ import { ShoppingCart, X } from "@lucide/astro";
                 <button type="button" data-cart-dec aria-label="Kurangi jumlah ${line.product.nama}" class="flex h-7 w-7 items-center justify-center rounded-full border border-krem-tua text-sm font-bold text-daun transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun">−</button>
                 <span class="w-6 text-center font-mono text-xs font-bold text-daun-tua">${line.quantity}</span>
                 <button type="button" data-cart-inc aria-label="Tambah jumlah ${line.product.nama}" class="flex h-7 w-7 items-center justify-center rounded-full border border-krem-tua text-sm font-bold text-daun transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun">+</button>
-                <span class="ml-auto font-mono text-[10px] text-daun/50">${line.quantity} pcs</span>
+                <span class="ml-auto font-mono text-[10px] text-daun/90">${line.quantity} pcs</span>
               </div>
             </div>
           </li>
