@@ -9,6 +9,7 @@ export interface SiteConfig {
   tagline: string;
   deskripsi: string;
   siteUrl: string;
+  websiteUrl: string;
   waNumber: string;
   ongkirNote: string;
   wilayah: string;
@@ -25,8 +26,9 @@ export const config: SiteConfig = {
   deskripsi:
     "Bunga Bunga merangkai buket dan dekorasi bunga segar untuk hadiah, ucapan, dan acara kecil. Pesanan bisa diambil di toko atau dikirim kurir di area Jabodetabek.",
   siteUrl: "https://example.com",
+  websiteUrl: "https://bungabunga.example.com",
   waNumber: "628000000000",
-  ongkirNote: "Ongkir kirim belum termasuk, dikonfirmasi owner",
+  ongkirNote: "Belum termasuk, dikonfirmasi owner",
   wilayah: "Jabodetabek",
   alamat: "Jakarta Selatan, Jabodetabek",
   jamBuka: "Senin–Sabtu, 08.00–18.00 WIB",

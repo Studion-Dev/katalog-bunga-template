@@ -32,7 +32,12 @@ const links: {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={link.label}
-            class="flex h-8 w-8 items-center justify-center rounded-full border border-daun/20 bg-white text-daun/70 transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+            class:list={[
+              "flex h-8 w-8 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+              isDark
+                ? "border-white/15 bg-white/10 text-krem/80 hover:bg-white/20 hover:text-krem focus-visible:outline-krem"
+                : "border-daun/20 bg-white text-daun/70 hover:border-daun hover:text-daun focus-visible:outline-daun",
+            ]}
           >
             <SocialIcon name={link.icon} size={15} />
           </a>

@@ -1,5 +1,4 @@
 ---
-import { config } from "../data/config";
 import { formatRupiah } from "../lib/format";
 import type { Product } from "../data/products";
 
@@ -10,62 +9,56 @@ interface Props {
 
 const { product, kategoriSlug } = Astro.props;
 const detailHref = `/produk/${product.slug}`;
+const pesanHref = `/pesan/${product.slug}`;
 ---
 
 <article
   data-kategori={kategoriSlug}
-  class="group flex flex-col rounded-2xl border border-krem-tua bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-daun/10 sm:rounded-3xl sm:p-5"
+  class="group relative flex flex-col overflow-hidden rounded-2xl border border-krem-tua bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-daun/10 sm:rounded-3xl"
 >
-  <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-    <p
-      class="truncate text-[9px] font-bold uppercase tracking-[0.18em] text-daun/80 sm:text-[10px]"
-    >
-      {config.namaToko}
-    </p>
+  <div class="relative aspect-[4/3] w-full overflow-hidden bg-krem">
+    <img
+      src={product.foto}
+      alt={`Foto ${product.nama}`}
+      width="800"
+      height="600"
+      loading="lazy"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+    />
     <span
-      class="text-[8px] font-semibold uppercase tracking-[0.14em] text-rose-tua sm:shrink-0 sm:text-[9px]"
+      class="absolute top-2 right-2 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[8px] font-semibold text-daun/70 backdrop-blur sm:text-[9px]"
     >
-      {product.kategori}
+      800 × 600
     </span>
   </div>
 
-  <div class="my-3 border-t border-dashed border-daun/20"></div>
+  <div class="flex flex-1 flex-col p-3.5 sm:p-4">
+    <h3 class="font-display text-base leading-snug text-daun-tua sm:text-lg">
+      <a
+        href={detailHref}
+        class="line-clamp-2 break-words transition-colors after:absolute after:inset-0 after:content-[''] hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        {product.nama}
+      </a>
+    </h3>
 
-  <h3 class="font-display text-lg leading-snug text-daun-tua sm:text-xl">
-    <a
-      href={detailHref}
-      class="break-words transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
-    >
-      {product.nama}
-    </a>
-  </h3>
+    <div class="mt-auto pt-3">
+      <p
+        class="text-[9px] font-semibold uppercase tracking-[0.14em] text-daun/80"
+      >
+        Mulai dari
+      </p>
+      <p class="mt-0.5 font-mono text-sm font-bold text-daun-tua sm:text-base">
+        {formatRupiah(product.harga)}
+      </p>
 
-  <p
-    class="mt-1 line-clamp-2 font-mono text-[10px] leading-relaxed text-daun/80 sm:text-[11px]"
-  >
-    {product.deskripsi}
-  </p>
-
-  <div class="mt-auto pt-4">
-    <p
-      class="text-[10px] font-semibold uppercase tracking-[0.14em] text-daun/80"
-    >
-      Mulai dari
-    </p>
-    <p class="mt-0.5 font-mono text-base font-bold text-daun-tua sm:text-lg">
-      {formatRupiah(product.harga)}
-    </p>
-    {
-      !product.tersedia && (
-        <p class="mt-1 font-mono text-[10px] text-rose-tua">Stok habis</p>
-      )
-    }
-
-    <a
-      href={detailHref}
-      class="mt-3 block rounded-full border-2 border-daun px-3 py-2 text-center text-[12px] font-bold text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun sm:text-[13px]"
-    >
-      Lihat detail
-    </a>
+      <a
+        href={pesanHref}
+        aria-label={`Pesan ${product.nama}`}
+        class="relative z-10 mt-2.5 block rounded-full border-2 border-daun px-3 py-1.5 text-center text-[11px] font-bold text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun sm:text-xs"
+      >
+        Pesan
+      </a>
+    </div>
   </div>
 </article>

@@ -8,7 +8,7 @@ export interface Product {
   harga: number;
   deskripsi: string;
   foto: string;
-  tersedia: boolean;
+  leadTime: string;
 }
 
 export const products: Product[] = [
@@ -21,7 +21,7 @@ export const products: Product[] = [
     deskripsi:
       "Buket mawar merah segar dengan wrapping krem dan pita satin. Cocok untuk hadiah ulang tahun dan anniversary.",
     foto: "/images/buket-mawar-merah.svg",
-    tersedia: true,
+    leadTime: "1–2 hari kerja",
   },
   {
     id: "p-02",
@@ -32,7 +32,7 @@ export const products: Product[] = [
     deskripsi:
       "Perpaduan mawar, carnation, dan baby breath bernuansa pastel. Rangkaian lembut untuk ucapan selamat.",
     foto: "/images/buket-mix-pastel.svg",
-    tersedia: true,
+    leadTime: "2–3 hari kerja",
   },
   {
     id: "p-03",
@@ -43,7 +43,7 @@ export const products: Product[] = [
     deskripsi:
       "Rangkaian bunga putih dalam vas keramik kecil. Pas untuk meja kerja, meja makan, atau kado rumah baru.",
     foto: "/images/vas-bunga-putih.svg",
-    tersedia: true,
+    leadTime: "1–2 hari kerja",
   },
   {
     id: "p-04",
@@ -54,7 +54,7 @@ export const products: Product[] = [
     deskripsi:
       "Arrangement meja dengan dominasi daun hijau dan aksen bunga krem. Memberi kesan segar dan natural.",
     foto: "/images/table-arrangement-daun.svg",
-    tersedia: true,
+    leadTime: "2–3 hari kerja",
   },
   {
     id: "p-05",
@@ -65,7 +65,7 @@ export const products: Product[] = [
     deskripsi:
       "Standing flower putih dengan rangka besi dan bunga segar. Umum dipakai untuk ucapan duka dan acara formal.",
     foto: "/images/standing-flower-putih.svg",
-    tersedia: true,
+    leadTime: "3–4 hari kerja",
   },
   {
     id: "p-06",
@@ -76,7 +76,7 @@ export const products: Product[] = [
     deskripsi:
       "Standing flower bernuansa pastel untuk ucapan selamat dan pembukaan usaha. Rangkaian besar dan menonjol.",
     foto: "/images/standing-flower-pastel.svg",
-    tersedia: false,
+    leadTime: "3–4 hari kerja",
   },
 ];
 
