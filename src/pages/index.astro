@@ -2,12 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import BottomSheet from "../components/BottomSheet.astro";
 import ProductCard from "../components/ProductCard.astro";
-import SocialLinks from "../components/SocialLinks.astro";
 import StoreHeader from "../components/StoreHeader.astro";
 import { config } from "../data/config";
 import { categories, products } from "../data/products";
 
 const toSlug = (value: string) => value.toLowerCase().replace(/\s+/g, "-");
+const year = new Date().getFullYear();
 
 const filters = [
   { label: "Semua", value: "semua", count: products.length },
@@ -24,26 +24,20 @@ const filters = [
 
   <main
     id="produk"
-    class="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6 sm:pt-10"
+    class="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-12"
   >
-    <div class="mb-5 flex items-end justify-between gap-3">
-      <div>
-        <h2 class="font-display text-2xl leading-tight text-daun-tua sm:text-3xl">
-          Produk Kami
-        </h2>
-        <p class="mt-1 text-[13px] text-daun/90">
-          Pilih bunga, lihat detail, lalu pesan lewat WhatsApp.
-        </p>
-      </div>
-      <span class="hidden shrink-0 text-[11px] font-bold text-daun/90 sm:block">
-        {products.length} produk
-      </span>
-    </div>
+    <h2
+      class="reveal-up mb-4 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+      style="animation-delay: 40ms"
+    >
+      Katalog Produk
+    </h2>
 
     <div
       role="group"
       aria-label="Filter kategori"
-      class="-mx-4 mb-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+      class="reveal-up -mx-4 mb-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+      style="animation-delay: 80ms"
     >
       {
         filters.map((filter, index) => (
@@ -51,10 +45,10 @@ const filters = [
             type="button"
             data-filter={filter.value}
             aria-pressed={index === 0 ? "true" : "false"}
-            class="shrink-0 rounded-full border-2 border-krem-tua bg-white px-4 py-2 text-[13px] font-semibold text-daun/90 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun aria-pressed:border-daun aria-pressed:bg-daun aria-pressed:text-white"
+            class="shrink-0 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun aria-pressed:border-daun aria-pressed:bg-daun aria-pressed:text-white"
           >
-            {filter.label}{" "}
-            <span class="font-normal">{filter.count}</span>
+            {filter.label}
+            <span class="ml-0.5 text-[10px] font-normal">{filter.count}</span>
           </button>
         ))
       }
@@ -62,22 +56,23 @@ const filters = [
 
     <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
       {
-        products.map((product) => (
+        products.map((product, index) => (
           <ProductCard
             product={product}
             kategoriSlug={toSlug(product.kategori)}
+            revealDelay={140 + index * 55}
           />
         ))
       }
     </div>
   </main>
 
-  <footer class="border-t border-daun/10 py-8">
+  <footer class="border-t border-line py-6">
     <div
-      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/90 sm:flex-row sm:gap-4"
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted sm:flex-row sm:px-6"
     >
-      <span>Katalog {config.namaToko}</span>
-      <SocialLinks />
+      <span class="font-medium text-ink">{config.namaToko}</span>
+      <span>Katalog online · {year}</span>
     </div>
   </footer>
 

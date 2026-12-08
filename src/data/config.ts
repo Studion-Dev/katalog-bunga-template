@@ -8,6 +8,7 @@ export interface SiteConfig {
   namaToko: string;
   tagline: string;
   deskripsi: string;
+  bannerImage: string;
   siteUrl: string;
   websiteUrl: string;
   waNumber: string;
@@ -25,6 +26,7 @@ export const config: SiteConfig = {
   tagline: "Buket segar untuk momen istimewa",
   deskripsi:
     "Bunga Bunga merangkai buket dan dekorasi bunga segar untuk hadiah, ucapan, dan acara kecil. Pesanan bisa diambil di toko atau dikirim kurir di area Jabodetabek.",
+  bannerImage: "/images/banner-toko.jpg",
   siteUrl: "https://example.com",
   websiteUrl: "https://bungabunga.example.com",
   waNumber: "628000000000",

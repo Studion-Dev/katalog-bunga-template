@@ -4,7 +4,6 @@ import {
   Flower2,
   MessageCircle,
   ShoppingBag,
-  ShoppingCart,
   Sparkles,
   Truck,
   X,
@@ -49,70 +48,48 @@ const chatOptions = [
 
 <div
   data-dock
-  class="fixed inset-x-3 z-40 sm:hidden"
-  style="bottom: calc(0.75rem + env(safe-area-inset-bottom));"
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-black/65 via-black/25 to-transparent pt-20 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:hidden"
 >
   <div
-    class="rounded-3xl border border-dashed border-daun/30 bg-krem/95 p-2 shadow-2xl shadow-daun/25 backdrop-blur"
+    class="pointer-events-auto mx-auto flex max-w-6xl items-center gap-2 px-4 sm:px-6"
   >
-    <div class="mx-auto mb-2 h-1.5 w-10 rounded-full bg-daun/20"></div>
-    <div class="flex items-center gap-2">
-      <a
-        href="#produk"
-        data-open-sheet="order"
-        class="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-daun px-4 py-3 text-sm font-bold text-white shadow-lg shadow-daun/20 transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
-      >
-        <ShoppingBag size={17} aria-hidden="true" />
-        Pesan
-      </a>
-      <button
-        type="button"
-        data-open-cart
-        aria-label="Buka keranjang"
-        class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-daun bg-white text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
-      >
-        <ShoppingCart size={19} aria-hidden="true" />
-        <span
-          data-cart-count
-          hidden
-          class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-daun px-1 font-mono text-[9px] font-bold text-krem ring-2 ring-krem"
-        >
-          0
-        </span>
-      </button>
-      <a
-        href={genericWaLink}
-        target="_blank"
-        rel="noopener"
-        data-open-sheet="wa"
-        aria-label="Chat via WhatsApp"
-        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-daun bg-white text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
-      >
-        <WhatsAppIcon size={19} />
-      </a>
-    </div>
+    <a
+      href="#produk"
+      data-open-sheet="order"
+      class="flex flex-1 items-center justify-center gap-2 rounded-full bg-krem px-5 py-3.5 text-sm font-semibold text-ink shadow-lg shadow-black/15 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <ShoppingBag size={17} aria-hidden="true" />
+      Pesan
+    </a>
+    <a
+      href={genericWaLink}
+      target="_blank"
+      rel="noopener"
+      data-open-sheet="wa"
+      aria-label="Chat via WhatsApp"
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wa text-white shadow-lg shadow-black/20 transition-colors hover:bg-wa-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <WhatsAppIcon size={20} />
+    </a>
   </div>
 </div>
 
 <dialog data-sheet aria-label="Menu pesan" class="sheet-dialog sm:hidden">
   <div class="sheet-panel">
-    <div class="mx-auto mt-3 h-1.5 w-10 rounded-full bg-daun/20"></div>
-    <div class="flex justify-end px-4 pt-1">
+    <div class="flex justify-end px-4 pt-4">
       <button
         type="button"
         data-sheet-close
         aria-label="Tutup"
-        class="flex h-9 w-9 items-center justify-center rounded-full bg-daun/5 text-daun transition-colors hover:bg-daun/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-krem text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
       >
         <X size={18} aria-hidden="true" />
       </button>
     </div>
 
     <section data-sheet-mode="order" hidden class="px-5 pb-6">
-      <h2 class="font-display text-2xl leading-tight text-daun-tua">
-        Pesan bunga
-      </h2>
-      <p class="mt-1 text-sm text-daun/90">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">Pesan bunga</h2>
+      <p class="mt-1 text-sm text-muted">
         Pilih produk, lalu isi data pesanan.
       </p>
 
@@ -122,7 +99,7 @@ const chatOptions = [
             <li>
               <a
                 href={`/pesan/${item.slug}`}
-                class="group flex items-center gap-3 rounded-xl border border-krem-tua bg-white p-2.5 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+                class="group flex items-center gap-3 rounded-xl border border-line bg-surface p-2.5 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
               >
                 <img
                   src={item.foto}
@@ -132,12 +109,12 @@ const chatOptions = [
                   class="h-12 w-12 shrink-0 rounded-lg object-cover"
                 />
                 <span class="min-w-0">
-                  <span class="line-clamp-1 block text-sm font-bold text-daun-tua">
+                  <span class="line-clamp-1 block text-sm font-semibold text-ink">
                     {item.nama}
                   </span>
-                  <span class="block font-mono text-[11px] text-daun/90">
+                  <span class="block text-xs text-muted">
                     {formatRupiah(item.harga)}
-                    <span class="text-rose-tua">
+                    <span class="text-daun">
                       {" "}
                       · PO {item.leadTime.replace(" kerja", "")}
                     </span>
@@ -146,7 +123,7 @@ const chatOptions = [
                 <ArrowUpRight
                   size={15}
                   aria-hidden="true"
-                  class="ml-auto shrink-0 text-daun/90 transition-colors group-hover:text-daun"
+                  class="ml-auto shrink-0 text-muted transition-colors group-hover:text-daun"
                 />
               </a>
             </li>
@@ -156,10 +133,10 @@ const chatOptions = [
     </section>
 
     <section data-sheet-mode="wa" hidden class="px-5 pb-6">
-      <h2 class="font-display text-2xl leading-tight text-daun-tua">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">
         Chat WhatsApp
       </h2>
-      <p class="mt-1 text-sm text-daun/90">
+      <p class="mt-1 text-sm text-muted">
         Pilih topik, pesan otomatis terisi.
       </p>
 
@@ -171,7 +148,7 @@ const chatOptions = [
                 href={waLink(option.message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center gap-3 rounded-xl border border-krem-tua bg-white px-3 py-2.5 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+                class="group flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
               >
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-krem text-daun">
                   {option.icon === "flower" && (
@@ -188,17 +165,17 @@ const chatOptions = [
                   )}
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-sm font-bold text-daun-tua">
+                  <span class="block text-sm font-semibold text-ink">
                     {option.label}
                   </span>
-                  <span class="block text-[11px] text-daun/90">
+                  <span class="block text-xs text-muted">
                     {option.description}
                   </span>
                 </span>
                 <ArrowUpRight
                   size={15}
                   aria-hidden="true"
-                  class="ml-auto shrink-0 text-daun/90 transition-colors group-hover:text-daun"
+                  class="ml-auto shrink-0 text-muted transition-colors group-hover:text-daun"
                 />
               </a>
             </li>
@@ -206,16 +183,14 @@ const chatOptions = [
         }
       </ul>
 
-      <p
-        class="mt-4 rounded-xl bg-daun/5 px-3 py-2.5 font-mono text-[11px] text-daun/90"
-      >
+      <p class="mt-4 rounded-xl bg-krem px-3 py-2.5 text-xs text-muted">
         Dibalas pada jam buka: {config.jamBuka}
       </p>
     </section>
   </div>
 </dialog>
 
-<div class="h-28 sm:hidden" aria-hidden="true"></div>
+<div class="h-36 sm:hidden" aria-hidden="true"></div>
 
 <script>
   const sheet = document.querySelector("[data-sheet]");

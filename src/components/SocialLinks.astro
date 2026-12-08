@@ -5,11 +5,9 @@ import SocialIcon from "./icons/SocialIcon.astro";
 
 interface Props {
   variant?: "icons" | "rows";
-  theme?: "light" | "dark";
 }
 
-const { variant = "icons", theme = "light" } = Astro.props;
-const isDark = theme === "dark";
+const { variant = "icons" } = Astro.props;
 
 const links: {
   label: string;
@@ -32,12 +30,7 @@ const links: {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={link.label}
-            class:list={[
-              "flex h-8 w-8 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-              isDark
-                ? "border-white/15 bg-white/10 text-krem/90 hover:bg-white/20 hover:text-krem focus-visible:outline-krem"
-                : "border-daun/20 bg-white text-daun/90 hover:border-daun hover:text-daun focus-visible:outline-daun",
-            ]}
+            class="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
             <SocialIcon name={link.icon} size={15} />
           </a>
@@ -56,31 +49,16 @@ const links: {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            class:list={[
-              "group flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-              isDark
-                ? "border-white/10 bg-white/5 text-krem hover:bg-white/10 focus-visible:outline-krem"
-                : "border-krem-tua bg-white text-daun hover:border-daun focus-visible:outline-daun",
-            ]}
+            class="group flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
-            <span
-              class:list={[
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                isDark ? "bg-white/10 text-krem/90" : "bg-krem text-daun",
-              ]}
-            >
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-krem text-daun">
               <SocialIcon name={link.icon} size={15} />
             </span>
             <span>{link.label}</span>
             <ArrowUpRight
               size={15}
               aria-hidden="true"
-              class:list={[
-                "ml-auto transition-colors",
-                isDark
-                  ? "text-krem/80 group-hover:text-krem"
-                  : "text-daun/90 group-hover:text-daun",
-              ]}
+              class="ml-auto text-muted transition-colors group-hover:text-daun"
             />
           </a>
         </li>

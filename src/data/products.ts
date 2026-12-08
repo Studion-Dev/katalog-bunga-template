@@ -20,7 +20,7 @@ export const products: Product[] = [
     harga: 185000,
     deskripsi:
       "Buket mawar merah segar dengan wrapping krem dan pita satin. Cocok untuk hadiah ulang tahun dan anniversary.",
-    foto: "/images/buket-mawar-merah.svg",
+    foto: "/images/products/buket-mawar-merah.jpg",
     leadTime: "1–2 hari kerja",
   },
   {
@@ -31,7 +31,7 @@ export const products: Product[] = [
     harga: 165000,
     deskripsi:
       "Perpaduan mawar, carnation, dan baby breath bernuansa pastel. Rangkaian lembut untuk ucapan selamat.",
-    foto: "/images/buket-mix-pastel.svg",
+    foto: "/images/products/buket-mix-pastel.jpg",
     leadTime: "2–3 hari kerja",
   },
   {
@@ -42,7 +42,7 @@ export const products: Product[] = [
     harga: 95000,
     deskripsi:
       "Rangkaian bunga putih dalam vas keramik kecil. Pas untuk meja kerja, meja makan, atau kado rumah baru.",
-    foto: "/images/vas-bunga-putih.svg",
+    foto: "/images/products/vas-bunga-putih.jpg",
     leadTime: "1–2 hari kerja",
   },
   {
@@ -53,7 +53,7 @@ export const products: Product[] = [
     harga: 120000,
     deskripsi:
       "Arrangement meja dengan dominasi daun hijau dan aksen bunga krem. Memberi kesan segar dan natural.",
-    foto: "/images/table-arrangement-daun.svg",
+    foto: "/images/products/table-arrangement-daun.jpg",
     leadTime: "2–3 hari kerja",
   },
   {
@@ -64,7 +64,7 @@ export const products: Product[] = [
     harga: 350000,
     deskripsi:
       "Standing flower putih dengan rangka besi dan bunga segar. Umum dipakai untuk ucapan duka dan acara formal.",
-    foto: "/images/standing-flower-putih.svg",
+    foto: "/images/products/standing-flower-putih.jpg",
     leadTime: "3–4 hari kerja",
   },
   {
@@ -75,7 +75,7 @@ export const products: Product[] = [
     harga: 375000,
     deskripsi:
       "Standing flower bernuansa pastel untuk ucapan selamat dan pembukaan usaha. Rangkaian besar dan menonjol.",
-    foto: "/images/standing-flower-pastel.svg",
+    foto: "/images/products/standing-flower-pastel.jpg",
     leadTime: "3–4 hari kerja",
   },
 ];

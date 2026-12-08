@@ -53,8 +53,58 @@ Kerjakan per fase. Setelah selesai satu fase, berhenti dan tunggu review sebelum
 - [x] Pesan WA multi-item dengan link per produk
 - [x] Update scope & aturan AGENTS
 
+## Fase 8: Redesign modern minimalis
+- [x] Banner landscape Unsplash disimpan lokal + `bannerImage` di config
+- [x] Token warna/font/radius modern minimal
+- [x] Header banner compact + info toko terang
+- [x] Katalog modern: filter underline, kartu minimal, tanpa badge 800×600
+- [x] Detail, cart, checkout, form, modal, footer minimal
+- [x] Hapus gaya struk dekoratif; sisakan struk minimal di preview
+- [x] Cek 360/390/desktop + build
+
+## Fase 9: Redesign halaman depan (brief)
+- [x] Header sheet full width + banner, cart di kanan atas, label pills
+- [x] Info Toko 3 segmen: deskripsi, carousel Website/Buka/Lokasi, social row
+- [x] Katalog Produk: filter pill + kartu full image overlay
+- [x] Footer tanpa media sosial
+- [x] Bottom CTA hanya Pesan + WA
+- [x] Aset banner & produk dari Unsplash disimpan lokal
+- [x] Cek 360/390/desktop + build
+
+Sumber aset Unsplash (disimpan lokal, bukan hotlink):
+- Banner toko: `photo-1487070183336-b863922373d4`
+- Buket Mawar Merah: `G4n3JPUNQgg`
+- Buket Mix Pastel: `E9lp-yVb17A`
+- Vas Bunga Putih: `EZyux5cpTF0`
+- Table Arrangement Daun: `photo-1497250681960-ef046c08a56e`
+- Standing Flower Putih: `aRQrz0fclB8`
+- Standing Flower Pastel: `zZ4hsQfse7o`
+
+## Fase 10: Revisi header & CTA halaman depan
+- [x] Banner edge bersih, tanpa gradient fade ke background
+- [x] Label pill dipindah ke background polos bawah banner
+- [x] Info toko + icon di kiri cart, dibuka sebagai sheet
+- [x] CTA bawah tanpa wrapper: Pesan pill cream + WA bulat hijau
+- [x] Overlay gelap transparan di belakang CTA
+- [x] Jarak label ke judul Katalog Produk
+
+## Fase 11: Info sosial & detail produk
+- [x] Maps dihapus dari social row; link Maps pindah ke card Lokasi
+- [x] Ikon sosial jadi bulat dengan brand tint lembut
+- [x] Detail: 2 kolom desktop, gambar 4:5 sticky, tanpa wrapper
+- [x] Sticky CTA mobile: Tambah keranjang + Pesan
+- [x] Produk lain grid 3 kolom, footer detail tanpa sosial
+
+## Fase 12: Redesain form & preview pesanan
+- [x] CTA detail: overlay gelap, tanpa wrapper, komposisi 1:1
+- [x] Form single & multi: 2 kolom desktop + ringkasan sticky
+- [x] Tanpa card wrapper, section + divider
+- [x] Sticky CTA mobile `Buat pesanan`
+- [x] Preview pesanan tanpa card wrapper, gaya minimal
+- [x] Footer form tanpa sosial
+
 ## Catatan untuk nanti (jangan dikerjakan sekarang)
-- Upload foto produk dengan optimasi gambar
+- Ganti foto produk Unsplash dengan foto asli toko + optimasi gambar
 - Halaman "Tentang kami"
 - Tracking performa iklan
 

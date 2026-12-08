@@ -2,12 +2,12 @@
 import { ArrowLeft, ShoppingBag, ShoppingCart, X } from "@lucide/astro";
 import Layout from "../../layouts/Layout.astro";
 import CartReceiptPreview from "../../components/CartReceiptPreview.astro";
-import SocialLinks from "../../components/SocialLinks.astro";
 import WhatsAppIcon from "../../components/icons/WhatsAppIcon.astro";
 import { config } from "../../data/config";
 import { createOrderCode } from "../../lib/wa";
 
 const orderCode = createOrderCode();
+const year = new Date().getFullYear();
 ---
 
 <Layout
@@ -16,14 +16,14 @@ const orderCode = createOrderCode();
   type="website"
 >
   <div
-    class="fixed inset-x-0 top-0 z-30 border-b border-daun/10 bg-krem/90 pt-[env(safe-area-inset-top)] backdrop-blur"
+    class="fixed inset-x-0 top-0 z-30 border-b border-line bg-krem/90 pt-[env(safe-area-inset-top)] backdrop-blur"
   >
     <div
-      class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6"
+      class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
     >
       <a
         href="/"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-daun/90 transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
       >
         <ArrowLeft size={15} aria-hidden="true" />
         Kembali
@@ -31,7 +31,7 @@ const orderCode = createOrderCode();
       <div class="flex items-center gap-2">
         <a
           href="/"
-          class="font-display text-lg leading-none text-daun-tua transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          class="text-sm font-semibold tracking-tight text-ink transition-colors hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
         >
           {config.namaToko}
         </a>
@@ -39,13 +39,13 @@ const orderCode = createOrderCode();
           type="button"
           data-open-cart
           aria-label="Buka keranjang"
-          class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-daun/15 bg-white text-daun transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
         >
           <ShoppingCart size={16} aria-hidden="true" />
           <span
             data-cart-count
             hidden
-            class="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-daun px-1 font-mono text-[8px] font-bold text-krem ring-2 ring-krem"
+            class="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-daun px-1 text-[8px] font-semibold text-white ring-2 ring-krem"
           >
             0
           </span>
@@ -55,20 +55,20 @@ const orderCode = createOrderCode();
   </div>
 
   <main
-    class="mx-auto max-w-5xl px-4 pt-[calc(5rem+env(safe-area-inset-top))] pb-10 sm:px-6 sm:pt-[calc(6rem+env(safe-area-inset-top))]"
+    class="mx-auto max-w-6xl px-4 pt-[calc(5rem+env(safe-area-inset-top))] pb-10 sm:px-6 sm:pt-[calc(6rem+env(safe-area-inset-top))]"
   >
-    <div class="mx-auto mb-5 max-w-2xl">
+    <div class="mb-6 max-w-2xl">
       <p
-        class="text-[10px] font-semibold tracking-[0.2em] text-daun/90 uppercase"
+        class="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase"
       >
         Checkout
       </p>
       <h1
-        class="mt-1 font-display text-3xl leading-tight text-daun-tua sm:text-4xl"
+        class="mt-1 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl"
       >
         Pesan dari keranjang
       </h1>
-      <p class="mt-1 text-sm text-daun/90">
+      <p class="mt-1 text-sm text-muted">
         Periksa item, isi data penerima, lalu buat pesanan.
       </p>
     </div>
@@ -76,197 +76,225 @@ const orderCode = createOrderCode();
     <div
       data-checkout-empty
       hidden
-      class="mx-auto max-w-2xl rounded-3xl border border-krem-tua bg-white p-6 text-center shadow-xl shadow-daun/5"
+      class="mx-auto max-w-md py-16 text-center"
     >
       <span
-        class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-daun/10 text-daun"
+        class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-krem text-daun"
       >
         <ShoppingCart size={22} aria-hidden="true" />
       </span>
-      <p class="mt-3 font-bold text-daun-tua">Keranjang masih kosong</p>
-      <p class="mt-1 text-xs leading-relaxed text-daun/90">
+      <p class="mt-3 font-semibold text-ink">Keranjang masih kosong</p>
+      <p class="mt-1 text-xs leading-relaxed text-muted">
         Tambahkan bunga dari halaman detail produk terlebih dahulu.
       </p>
       <a
         href="/"
-        class="mt-4 inline-flex items-center justify-center rounded-full border-2 border-daun px-4 py-2 text-xs font-bold text-daun transition-colors hover:bg-daun hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        class="mt-4 inline-flex items-center justify-center rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
       >
         Lihat katalog
       </a>
     </div>
 
-    <form
-      data-cart-order-form
-      novalidate
-      hidden
-      class="mx-auto max-w-2xl rounded-3xl border border-krem-tua bg-white p-5 shadow-xl shadow-daun/5 sm:p-6"
-    >
-      <div class="rounded-2xl border border-krem-tua bg-krem/50 p-3">
-        <div class="flex items-center justify-between gap-2">
-          <p class="text-xs font-bold text-daun-tua">Item pesanan</p>
-          <button
-            type="button"
-            data-open-cart
-            class="text-[11px] font-semibold text-daun underline underline-offset-2 transition-colors hover:text-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10">
+      <form
+        id="cart-order-form"
+        data-cart-order-form
+        novalidate
+        hidden
+        class="order-2 min-w-0 lg:order-1"
+      >
+        <section>
+          <h2
+            class="text-[10px] font-semibold tracking-[0.18em] text-muted uppercase"
           >
-            Ubah
-          </button>
-        </div>
-        <ul data-checkout-items class="mt-3 space-y-2"></ul>
-      </div>
-
-      <div class="mt-5 space-y-4">
-        <div>
-          <label for="cart-nama" class="mb-1 block text-xs font-bold text-daun-tua">
-            Nama penerima
-          </label>
-          <input
-            id="cart-nama"
-            name="nama"
-            type="text"
-            autocomplete="name"
-            required
-            placeholder="Contoh: Sarah"
-            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/80 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
-          />
-          <p
-            data-error-for="nama"
-            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
-          ></p>
-        </div>
-
-        <div>
-          <label
-            for="cart-telepon"
-            class="mb-1 block text-xs font-bold text-daun-tua"
-          >
-            No. HP
-          </label>
-          <input
-            id="cart-telepon"
-            name="telepon"
-            type="tel"
-            inputmode="numeric"
-            autocomplete="tel"
-            required
-            placeholder="08xxxxxxxxxx"
-            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/80 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
-          />
-          <p
-            data-error-for="telepon"
-            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
-          ></p>
-        </div>
-
-        <fieldset>
-          <legend class="mb-1 block text-xs font-bold text-daun-tua">
-            Metode
-          </legend>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="metode"
-                value="pickup"
-                class="peer sr-only"
-                checked
-              />
-              <span
-                class="flex items-center justify-center gap-1.5 rounded-xl border-2 border-krem-tua bg-white px-3 py-2.5 text-xs font-bold text-daun/90 transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+            Data penerima
+          </h2>
+          <div class="mt-3 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                for="cart-nama"
+                class="mb-1 block text-xs font-semibold text-ink"
               >
-                Ambil di toko
-              </span>
-            </label>
-            <label class="cursor-pointer">
+                Nama penerima
+              </label>
               <input
-                type="radio"
-                name="metode"
-                value="delivery"
-                class="peer sr-only"
+                id="cart-nama"
+                name="nama"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="Contoh: Sarah"
+                class="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
               />
-              <span
-                class="flex items-center justify-center gap-1.5 rounded-xl border-2 border-krem-tua bg-white px-3 py-2.5 text-xs font-bold text-daun/90 transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+              <p
+                data-error-for="nama"
+                class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+              ></p>
+            </div>
+
+            <div>
+              <label
+                for="cart-telepon"
+                class="mb-1 block text-xs font-semibold text-ink"
               >
-                Dikirim kurir
-              </span>
-            </label>
+                No. HP
+              </label>
+              <input
+                id="cart-telepon"
+                name="telepon"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+                placeholder="08xxxxxxxxxx"
+                class="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+              />
+              <p
+                data-error-for="telepon"
+                class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+              ></p>
+            </div>
           </div>
-        </fieldset>
+        </section>
 
-        <p
-          data-ongkir-field
-          hidden
-          class="rounded-xl bg-krem px-3 py-2.5 font-mono text-[11px] leading-relaxed text-daun/90"
-        >
-          Ongkir: {config.ongkirNote}.
-        </p>
-
-        <div data-address-field hidden>
-          <label
-            for="cart-alamat"
-            class="mb-1 block text-xs font-bold text-daun-tua"
+        <section class="mt-6 border-t border-line pt-6">
+          <h2
+            class="text-[10px] font-semibold tracking-[0.18em] text-muted uppercase"
           >
-            Alamat pengiriman
-          </label>
-          <textarea
-            id="cart-alamat"
-            name="alamat"
-            rows="3"
-            placeholder="Nama jalan, nomor rumah, kelurahan, kota, kode pos"
-            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/80 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
-          ></textarea>
-          <p
-            data-error-for="alamat"
-            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
-          ></p>
-        </div>
+            Pengiriman
+          </h2>
 
-        <div>
-          <label
-            for="cart-tanggal"
-            class="mb-1 block text-xs font-bold text-daun-tua"
+          <fieldset class="mt-3">
+            <legend class="mb-1 block text-xs font-semibold text-ink">
+              Metode
+            </legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="metode"
+                  value="pickup"
+                  class="peer sr-only"
+                  checked
+                />
+                <span
+                  class="flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold text-muted transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+                >
+                  Ambil di toko
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="metode"
+                  value="delivery"
+                  class="peer sr-only"
+                />
+                <span
+                  class="flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold text-muted transition-colors peer-checked:border-daun peer-checked:bg-daun/5 peer-checked:text-daun peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-daun"
+                >
+                  Dikirim kurir
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p
+            data-ongkir-field
+            hidden
+            class="mt-3 rounded-xl bg-krem px-3 py-2.5 text-[11px] leading-relaxed text-muted"
           >
-            <span data-date-label>Tanggal kirim</span>
-          </label>
-          <input
-            id="cart-tanggal"
-            name="tanggal"
-            type="date"
-            required
-            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
-          />
-          <p
-            data-error-for="tanggal"
-            class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
-          ></p>
-        </div>
+            Ongkir: {config.ongkirNote}.
+          </p>
 
-        <div>
+          <div data-address-field hidden class="mt-4">
+            <label
+              for="cart-alamat"
+              class="mb-1 block text-xs font-semibold text-ink"
+            >
+              Alamat pengiriman
+            </label>
+            <textarea
+              id="cart-alamat"
+              name="alamat"
+              rows="3"
+              placeholder="Nama jalan, nomor rumah, kelurahan, kota, kode pos"
+              class="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+            ></textarea>
+            <p
+              data-error-for="alamat"
+              class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+            ></p>
+          </div>
+
+          <div class="mt-4">
+            <label
+              for="cart-tanggal"
+              class="mb-1 block text-xs font-semibold text-ink"
+            >
+              <span data-date-label>Tanggal kirim</span>
+            </label>
+            <input
+              id="cart-tanggal"
+              name="tanggal"
+              type="date"
+              required
+              class="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+            />
+            <p
+              data-error-for="tanggal"
+              class="mt-1 hidden text-[11px] font-semibold text-rose-tua"
+            ></p>
+          </div>
+        </section>
+
+        <section class="mt-6 border-t border-line pt-6">
           <label
             for="cart-catatan"
-            class="mb-1 block text-xs font-bold text-daun-tua"
+            class="text-[10px] font-semibold tracking-[0.18em] text-muted uppercase"
           >
             Catatan kartu
-            <span class="font-normal text-daun/90">(opsional)</span>
           </label>
           <textarea
             id="cart-catatan"
             name="catatan"
             rows="3"
             placeholder="Contoh: Selamat ulang tahun, Sarah"
-            class="w-full rounded-xl border border-krem-tua bg-white px-3 py-2.5 text-sm text-daun-tua placeholder:text-daun/80 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
+            class="mt-3 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-daun focus:ring-2 focus:ring-daun/15 focus:outline-none"
           ></textarea>
-        </div>
-      </div>
+        </section>
 
-      <button
-        type="submit"
-        class="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+        <button
+          type="submit"
+          class="mt-6 hidden w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun sm:flex"
+        >
+          <ShoppingBag size={16} aria-hidden="true" />
+          Buat pesanan
+        </button>
+      </form>
+
+      <aside
+        data-checkout-summary
+        hidden
+        class="order-1 border-y border-line py-4 lg:order-2 lg:sticky lg:top-24 lg:border-y-0 lg:border-t lg:pb-0 lg:pt-4"
       >
-        <ShoppingBag size={16} aria-hidden="true" />
-        Buat pesanan
-      </button>
-    </form>
+        <div class="flex items-center justify-between gap-2">
+          <p
+            class="text-[10px] font-semibold tracking-[0.18em] text-muted uppercase"
+          >
+            Item pesanan
+          </p>
+          <button
+            type="button"
+            data-open-cart
+            class="text-[11px] font-semibold text-daun underline underline-offset-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          >
+            Ubah
+          </button>
+        </div>
+        <ul data-checkout-items class="mt-1"></ul>
+      </aside>
+    </div>
   </main>
 
   <dialog
@@ -278,13 +306,13 @@ const orderCode = createOrderCode();
       <div class="flex items-start justify-between gap-3 px-5 pt-5">
         <div>
           <p
-            class="text-[10px] font-semibold tracking-[0.18em] text-daun/90 uppercase"
+            class="text-[10px] font-semibold tracking-[0.18em] text-muted uppercase"
           >
             Preview pesanan
           </p>
           <h2
             id="cart-preview-title"
-            class="mt-0.5 font-display text-2xl leading-tight text-daun-tua"
+            class="mt-0.5 text-xl leading-tight font-semibold tracking-tight text-ink"
           >
             Periksa dulu
           </h2>
@@ -293,7 +321,7 @@ const orderCode = createOrderCode();
           type="button"
           data-cart-order-close
           aria-label="Tutup"
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-daun/5 text-daun transition-colors hover:bg-daun/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-krem text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
         >
           <X size={18} aria-hidden="true" />
         </button>
@@ -302,11 +330,11 @@ const orderCode = createOrderCode();
       <div class="px-5 pt-4 pb-5">
         <CartReceiptPreview orderCode={orderCode} />
 
-        <div class="mt-3 space-y-2">
+        <div class="mt-4 space-y-2">
           <button
             type="button"
             data-cart-order-send
-            class="flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+            class="flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
             <WhatsAppIcon size={16} />
             Kirim ke WhatsApp
@@ -314,7 +342,7 @@ const orderCode = createOrderCode();
           <button
             type="button"
             data-cart-order-close
-            class="flex w-full items-center justify-center rounded-full border-2 border-krem-tua px-4 py-2.5 text-sm font-bold text-daun/90 transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+            class="flex w-full items-center justify-center rounded-full border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-daun hover:text-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
             Kembali edit
           </button>
@@ -323,14 +351,33 @@ const orderCode = createOrderCode();
     </div>
   </dialog>
 
-  <footer class="border-t border-daun/10 py-8">
+  <footer class="border-t border-line py-6">
     <div
-      class="mx-auto flex max-w-5xl flex-col items-center justify-center gap-3 px-4 text-xs text-daun/90 sm:flex-row sm:gap-4"
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted sm:flex-row sm:px-6"
     >
-      <span>Katalog {config.namaToko}</span>
-      <SocialLinks />
+      <span class="font-medium text-ink">{config.namaToko}</span>
+      <span>Katalog online · {year}</span>
     </div>
   </footer>
+
+  <div class="h-28 sm:hidden" aria-hidden="true"></div>
+
+  <div
+    data-checkout-sticky
+    hidden
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-black/65 via-black/25 to-transparent pt-20 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:hidden"
+  >
+    <div class="pointer-events-auto mx-auto max-w-6xl px-4">
+      <button
+        type="submit"
+        form="cart-order-form"
+        class="flex w-full items-center justify-center gap-2 rounded-full bg-daun px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/15 transition-colors hover:bg-daun-tua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <ShoppingBag size={16} aria-hidden="true" />
+        Buat pesanan
+      </button>
+    </div>
+  </div>
 </Layout>
 
 <script>
@@ -351,6 +398,8 @@ const orderCode = createOrderCode();
 
   const form = document.querySelector("[data-cart-order-form]");
   const emptyState = document.querySelector("[data-checkout-empty]");
+  const summary = document.querySelector("[data-checkout-summary]");
+  const sticky = document.querySelector("[data-checkout-sticky]");
   const itemsList = document.querySelector("[data-checkout-items]");
   const dialog = document.querySelector("[data-cart-order-dialog]");
   const receiptItems = dialog?.querySelector("[data-cart-receipt-items]");
@@ -380,20 +429,24 @@ const orderCode = createOrderCode();
     if (state.lines.length === 0) {
       form.hidden = true;
       emptyState.hidden = false;
+      if (summary) summary.hidden = true;
+      if (sticky) sticky.hidden = true;
       itemsList.innerHTML = "";
       return;
     }
 
     form.hidden = false;
     emptyState.hidden = true;
+    if (summary) summary.hidden = false;
+    if (sticky) sticky.hidden = false;
     itemsList.innerHTML = state.lines
       .map(
         (line) => `
-          <li class="flex items-center gap-3 rounded-xl bg-white p-2.5">
-            <img src="${line.product.foto}" alt="" width="80" height="60" class="h-10 w-12 shrink-0 rounded-lg object-cover" />
+          <li class="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+            <img src="${line.product.foto}" alt="" width="1200" height="1500" class="h-14 w-11 shrink-0 rounded-lg object-cover" />
             <div class="min-w-0 flex-1">
-              <p class="truncate text-xs font-bold text-daun-tua">${line.product.nama}</p>
-              <p class="mt-0.5 font-mono text-[10px] text-daun/90">${line.quantity} pcs · ${formatRupiah(line.product.harga)}</p>
+              <p class="truncate text-xs font-semibold text-ink">${line.product.nama}</p>
+              <p class="mt-0.5 text-[10px] text-muted">${line.quantity} pcs · ${formatRupiah(line.product.harga)}</p>
             </div>
           </li>
         `,
@@ -449,8 +502,8 @@ const orderCode = createOrderCode();
           (line) => `
             <li class="flex justify-between gap-3">
               <span class="min-w-0">
-                <span class="block text-xs font-bold text-daun-tua">${line.product.nama} x${line.quantity}</span>
-                <span class="block text-[10px] text-daun/90">${formatRupiah(line.product.harga)} / pcs</span>
+                <span class="block text-xs font-semibold text-ink">${line.product.nama} x${line.quantity}</span>
+                <span class="block font-mono text-[10px] text-muted">${formatRupiah(line.product.harga)} / pcs</span>
               </span>
             </li>
           `,

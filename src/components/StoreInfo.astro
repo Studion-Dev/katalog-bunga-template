@@ -1,7 +1,7 @@
 ---
-import { ArrowUpRight, Clock, Globe, Map, MapPin } from "@lucide/astro";
+import { ArrowUpRight, Clock, Globe, MapPin } from "@lucide/astro";
 import { config } from "../data/config";
-import SocialLinks from "./SocialLinks.astro";
+import SocialIcon from "./icons/SocialIcon.astro";
 import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
 
 const waLink = `https://wa.me/${config.waNumber}`;
@@ -15,116 +15,235 @@ if (websiteUrl) {
     websiteHost = websiteUrl;
   }
 }
+
+const socialLinks: {
+  label: string;
+  href: string;
+  icon: "instagram" | "tiktok" | "facebook";
+  color: string;
+}[] = [
+  {
+    label: "Instagram",
+    href: config.social.instagram,
+    icon: "instagram",
+    color: "bg-ig-muda text-ig",
+  },
+  {
+    label: "TikTok",
+    href: config.social.tiktok,
+    icon: "tiktok",
+    color: "bg-tiktok-muda text-tiktok",
+  },
+  {
+    label: "Facebook",
+    href: config.social.facebook,
+    icon: "facebook",
+    color: "bg-fb-muda text-fb",
+  },
+].filter((link) => link.href.trim() !== "");
 ---
 
-<div
-  class="mt-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:mx-auto sm:max-w-xl"
->
-  <p class="text-xs leading-relaxed text-krem/90">{config.deskripsi}</p>
-
-  <div
-    class="mt-3 space-y-3 border-t border-dashed border-white/10 pt-3"
-  >
-    <div class="flex gap-3">
-      <span
-        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-krem/90"
-        aria-hidden="true"
-      >
-        <Clock size={14} />
-      </span>
-      <div class="min-w-0">
-        <p
-          class="text-[9px] font-semibold tracking-[0.14em] text-krem/80 uppercase"
-        >
-          Jam buka
-        </p>
-        <p class="font-mono text-[11px] leading-snug text-krem/90">
-          {config.jamBuka}
-        </p>
-      </div>
-    </div>
-
-    <div class="flex gap-3">
-      <span
-        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-krem/90"
-        aria-hidden="true"
-      >
-        <MapPin size={14} />
-      </span>
-      <div class="min-w-0">
-        <p
-          class="text-[9px] font-semibold tracking-[0.14em] text-krem/80 uppercase"
-        >
-          Alamat
-        </p>
-        <p class="font-mono text-[11px] leading-snug text-krem/90">
-          {config.alamat}
-        </p>
-      </div>
-    </div>
+<div class="mt-4 pb-1">
+  <div class="rounded-2xl border border-line bg-krem p-4 sm:p-5">
+    <p class="text-sm leading-relaxed text-muted">{config.deskripsi}</p>
   </div>
 
-  <div class="mt-3 space-y-2 border-t border-dashed border-white/10 pt-3">
-    {
-      websiteUrl && (
-        <a
-          href={websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group/web flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krem"
-        >
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-krem/90">
-            <Globe size={14} aria-hidden="true" />
-          </span>
-          <span class="min-w-0">
-            <span class="block text-[9px] font-semibold tracking-[0.14em] text-krem/80 uppercase">
-              Website toko
-            </span>
-            <span class="block truncate font-mono text-[11px] text-krem/90">
-              {websiteHost}
-            </span>
+  <div class="mt-3">
+    <div
+      data-info-carousel
+      class="relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+    >
+      <a
+        href={websiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-w-[78%] snap-center flex-col rounded-2xl border border-line bg-krem p-4 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
+      >
+        <div class="flex items-start justify-between gap-2">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-daun"
+          >
+            <Globe size={16} aria-hidden="true" />
           </span>
           <ArrowUpRight
             size={15}
             aria-hidden="true"
-            class="ml-auto shrink-0 text-krem/80 transition-colors group-hover/web:text-krem"
+            class="text-muted"
           />
-        </a>
-      )
-    }
+        </div>
+        <p class="mt-3 text-2xl font-semibold tracking-tight text-daun">
+          Website
+        </p>
+        <p class="mt-1 truncate text-xs text-muted">
+          {websiteHost || "Belum diisi"}
+        </p>
+      </a>
 
-    <div class="flex gap-2">
+      <div
+        class="flex min-w-[78%] snap-center flex-col rounded-2xl border border-line bg-krem p-4"
+      >
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-daun"
+        >
+          <Clock size={16} aria-hidden="true" />
+        </span>
+        <p class="mt-3 text-2xl font-semibold tracking-tight text-daun">
+          Buka
+        </p>
+        <p class="mt-1 text-xs leading-relaxed text-muted">{config.jamBuka}</p>
+      </div>
+
       {
-        config.gmapsUrl.trim() !== "" && (
+        config.gmapsUrl.trim() !== "" ? (
           <a
             href={config.gmapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-krem transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krem"
+            class="group flex min-w-[78%] snap-center flex-col rounded-2xl border border-line bg-krem p-4 transition-colors hover:border-daun focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
           >
-            <Map size={14} aria-hidden="true" />
-            Maps
+            <div class="flex items-start justify-between gap-2">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-daun">
+                <MapPin size={16} aria-hidden="true" />
+              </span>
+              <ArrowUpRight
+                size={15}
+                aria-hidden="true"
+                class="text-muted transition-colors group-hover:text-daun"
+              />
+            </div>
+            <p class="mt-3 text-2xl font-semibold tracking-tight text-daun">
+              Lokasi
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              {config.alamat}
+            </p>
+            <span class="mt-auto pt-3 text-[10px] font-semibold tracking-[0.14em] text-daun uppercase">
+              Buka Maps
+            </span>
           </a>
+        ) : (
+          <div class="flex min-w-[78%] snap-center flex-col rounded-2xl border border-line bg-krem p-4">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-daun">
+              <MapPin size={16} aria-hidden="true" />
+            </span>
+            <p class="mt-3 text-2xl font-semibold tracking-tight text-daun">
+              Lokasi
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">
+              {config.alamat}
+            </p>
+          </div>
         )
       }
-      <a
-        href={waLink}
-        target="_blank"
-        rel="noopener"
-        class="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-krem px-3 py-2 text-xs font-bold text-daun-tua transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-krem"
-      >
-        <WhatsAppIcon size={14} />
-        WhatsApp
-      </a>
+    </div>
+
+    <div
+      data-info-dots
+      class="mt-3 flex justify-center gap-1.5"
+      aria-label="Navigasi info toko"
+    >
+      <button
+        type="button"
+        data-info-dot="0"
+        aria-label="Website"
+        aria-current="true"
+        class="h-1.5 w-4 rounded-full bg-daun transition-all"
+      ></button>
+      <button
+        type="button"
+        data-info-dot="1"
+        aria-label="Jam buka"
+        aria-current="false"
+        class="h-1.5 w-1.5 rounded-full bg-line transition-all"
+      ></button>
+      <button
+        type="button"
+        data-info-dot="2"
+        aria-label="Alamat"
+        aria-current="false"
+        class="h-1.5 w-1.5 rounded-full bg-line transition-all"
+      ></button>
     </div>
   </div>
 
-  <div class="mt-3 border-t border-dashed border-white/10 pt-3">
-    <p
-      class="mb-2 text-[9px] font-semibold tracking-[0.14em] text-krem/80 uppercase"
+  <div class="mt-4 flex items-center justify-between gap-2">
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp"
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-wa-muda text-wa-tua transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun"
     >
-      Media sosial
-    </p>
-    <SocialLinks variant="icons" theme="dark" />
+      <WhatsAppIcon size={20} />
+    </a>
+
+    {
+      socialLinks.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.label}
+          class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-daun ${link.color}`}
+        >
+          <SocialIcon name={link.icon} size={20} />
+        </a>
+      ))
+    }
   </div>
 </div>
+
+<script>
+  const carousel = document.querySelector("[data-info-carousel]");
+  const dots = Array.from(document.querySelectorAll("[data-info-dot]"));
+  const cards = carousel ? Array.from(carousel.children) : [];
+
+  function setActiveDot(index) {
+    dots.forEach((dot, dotIndex) => {
+      const active = dotIndex === index;
+      dot.classList.toggle("w-4", active);
+      dot.classList.toggle("bg-daun", active);
+      dot.classList.toggle("w-1.5", !active);
+      dot.classList.toggle("bg-line", !active);
+      dot.setAttribute("aria-current", String(active));
+    });
+  }
+
+  function syncDots() {
+    if (!carousel || cards.length === 0) return;
+
+    const center = carousel.scrollLeft + carousel.clientWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    cards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.abs(cardCenter - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveDot(closestIndex);
+  }
+
+  carousel?.addEventListener("scroll", syncDots, { passive: true });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      const card = cards[index];
+      if (!carousel || !card) return;
+
+      carousel.scrollTo({
+        left:
+          card.offsetLeft -
+          carousel.clientWidth / 2 +
+          card.offsetWidth / 2,
+        behavior: "smooth",
+      });
+    });
+  });
+
+  syncDots();
+</script>

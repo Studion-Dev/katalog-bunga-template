@@ -2,25 +2,38 @@
 @import "@fontsource/poppins/latin-500.css";
 @import "@fontsource/poppins/latin-600.css";
 @import "@fontsource/poppins/latin-700.css";
-@import "@fontsource/poppins/latin-800.css";
-@import "@fontsource/momo-trust-display/latin-400.css";
 @import "tailwindcss";
 
 @theme {
   /* Warna */
-  --color-krem: #fbf6ec;
-  --color-krem-tua: #f1e7d6;
+  --color-krem: #faf9f6;
+  --color-krem-tua: #ece8df;
   --color-daun: #2f5d43;
-  --color-daun-tua: #1f3f2d;
-  --color-rose: #d97a8c;
-  --color-rose-tua: #a64f61;
-  --color-rose-muda: #f7dfe4;
-  --color-tinta: #23211e;
+  --color-daun-tua: #1e1e1c;
+  --color-rose: #b3261e;
+  --color-rose-tua: #b3261e;
+  --color-rose-muda: #f7e8e6;
+  --color-tinta: #1e1e1c;
+  --color-ink: #1e1e1c;
+  --color-line: #e7e4dc;
+  --color-muted: #6b6b63;
+  --color-surface: #ffffff;
+  --color-ikon-produk: #2f7d5a;
+  --color-ikon-balas: #2f6f8f;
+  --color-ikon-lokasi: #b06a2b;
+  --color-wa: #25d366;
+  --color-wa-tua: #1da851;
+  --color-wa-muda: #e6f9ee;
+  --color-ig: #c13584;
+  --color-ig-muda: #fce8ef;
+  --color-tiktok: #111111;
+  --color-tiktok-muda: #f2f2f2;
+  --color-fb: #1877f2;
+  --color-fb-muda: #e7f0fe;
 
-  /* Font: display ramah untuk judul, sans untuk UI, monospace untuk struk */
+  /* Font: Poppins untuk UI, mono hanya untuk struk */
   --font-sans: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Momo Trust Display", "Poppins", "Segoe UI", system-ui,
-    sans-serif;
+  --font-display: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Cascadia Mono", "Courier New", ui-monospace, SFMono-Regular,
     Menlo, Consolas, monospace;
 }
@@ -37,7 +50,8 @@ body {
 
 body:has(.sheet-dialog[open]),
 body:has(.order-dialog[open]),
-body:has(.cart-dialog[open]) {
+body:has(.cart-dialog[open]),
+body:has(.info-dialog[open]) {
   overflow: hidden;
 }
 
@@ -50,22 +64,7 @@ body:has(.cart-dialog[open]) {
   display: none;
 }
 
-/* Panel info toko yang memanjang di dalam kartu header */
-.info-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 320ms ease;
-}
-
-.info-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-
-[aria-expanded="true"] [data-info-chevron] {
-  transform: rotate(180deg);
-}
-
-/* Bottom sheet */
+/* Bottom sheet & dialog */
 .sheet-dialog {
   width: calc(100% - 1.5rem);
   max-width: 32rem;
@@ -80,8 +79,9 @@ body:has(.cart-dialog[open]) {
 
 .sheet-dialog::backdrop,
 .order-dialog::backdrop,
-.cart-dialog::backdrop {
-  background: rgb(31 63 45 / 0.45);
+.cart-dialog::backdrop,
+.info-dialog::backdrop {
+  background: rgb(30 30 28 / 0.35);
   backdrop-filter: blur(3px);
 }
 
@@ -89,16 +89,17 @@ body:has(.cart-dialog[open]) {
   max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 1.75rem;
-  background: var(--color-krem);
-  box-shadow: 0 24px 60px -24px rgb(31 63 45 / 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 24px 60px -24px rgb(30 30 28 / 0.25);
   animation: sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes sheet-up {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -123,9 +124,10 @@ body:has(.cart-dialog[open]) {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 1.75rem;
-  background: var(--color-krem);
-  box-shadow: 0 24px 60px -24px rgb(31 63 45 / 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 24px 60px -24px rgb(30 30 28 / 0.25);
   animation: order-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -140,8 +142,9 @@ body:has(.cart-dialog[open]) {
   }
 }
 
-/* Keranjang: bottom sheet di mobile, modal di desktop */
-.cart-dialog {
+/* Keranjang & info toko: bottom sheet di mobile, modal di desktop */
+.cart-dialog,
+.info-dialog {
   width: calc(100% - 1.5rem);
   max-width: 30rem;
   max-height: calc(100dvh - 1.5rem);
@@ -154,19 +157,37 @@ body:has(.cart-dialog[open]) {
 }
 
 @media (min-width: 40rem) {
-  .cart-dialog {
+  .cart-dialog,
+  .info-dialog {
     margin: auto;
   }
 }
 
-.cart-dialog-panel {
+.cart-dialog-panel,
+.info-dialog-panel {
   max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 1.75rem;
-  background: var(--color-krem);
-  box-shadow: 0 24px 60px -24px rgb(31 63 45 / 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 24px 60px -24px rgb(30 30 28 / 0.25);
   animation: sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: reveal-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -174,13 +195,14 @@ body:has(.cart-dialog[open]) {
     scroll-behavior: auto;
   }
 
-  .info-panel {
-    transition: none;
+  .reveal-up {
+    animation: none;
   }
 
   .sheet-panel,
   .order-dialog-panel,
-  .cart-dialog-panel {
+  .cart-dialog-panel,
+  .info-dialog-panel {
     animation: none;
   }
 }
